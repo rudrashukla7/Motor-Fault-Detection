@@ -31,7 +31,7 @@ LOW_CUT = 2000
 HIGH_CUT = 5000
 
 ENVELOPE_MAX_FREQUENCY = 1000
-
+MAX_HARMONICS = 8
 
 # Drive-end bearing geometry (6205-2RS JEM)
 NUMBER_OF_BALLS = 9
@@ -88,9 +88,8 @@ def get_rpm(file_id):
                 f"instead of the expected key"
             )
         else:
-            raise KeyError(
-                f"Could not find RPM metadata for {file_path.name}"
-            )
+            print(f"  RPM metadata unavailable for {file_path.name}")
+            return None
 
     rpm = float(np.asarray(data[rpm_key]).squeeze())
 
@@ -279,32 +278,45 @@ def find_spectral_peaks(frequencies, amplitudes):
     return results
 
 
-# Compare detected peaks against theoretical frequencies
+# Compare detected peaks against theoretical bearing frequencies
 def compare_fault_frequencies(peaks, bearing_frequencies):
     comparisons = {}
 
     for fault_name, expected_frequency in bearing_frequencies.items():
+        harmonic_matches = []
 
-        if not peaks:
-            comparisons[fault_name] = None
-            continue
+        for harmonic in range(1, MAX_HARMONICS + 1):
+            harmonic_frequency = expected_frequency * harmonic
 
-        closest_peak = min(
-            peaks,
-            key=lambda peak: abs(
-                peak["frequency"] - expected_frequency
+            if harmonic_frequency > ENVELOPE_MAX_FREQUENCY:
+                break
+
+            if not peaks:
+                continue
+
+            closest_peak = min(
+                peaks,
+                key=lambda peak: abs(
+                    peak["frequency"] - harmonic_frequency
+                )
             )
-        )
 
-        difference = abs(
-            closest_peak["frequency"] - expected_frequency
-        )
+            difference = abs(
+                closest_peak["frequency"] - harmonic_frequency
+            )
+
+            if difference <= FREQUENCY_TOLERANCE:
+                harmonic_matches.append({
+                    "harmonic": harmonic,
+                    "expected": harmonic_frequency,
+                    "detected": closest_peak["frequency"],
+                    "difference": difference,
+                    "amplitude": closest_peak["amplitude"]
+                })
 
         comparisons[fault_name] = {
-            "expected": expected_frequency,
-            "detected": closest_peak["frequency"],
-            "difference": difference,
-            "match": difference <= FREQUENCY_TOLERANCE
+            "fundamental": expected_frequency,
+            "matches": harmonic_matches
         }
 
     return comparisons
@@ -322,14 +334,15 @@ def plot_envelope_spectrum(
 
     ax.plot(frequencies, amplitudes, label="Envelope spectrum")
 
-    for fault_name, frequency in bearing_frequencies.items():
-        if frequency <= ENVELOPE_MAX_FREQUENCY:
-            ax.axvline(
-                frequency,
-                linestyle="--",
-                alpha=0.7,
-                label=f"{fault_name}: {frequency:.1f} Hz"
-            )
+    if bearing_frequencies is not None:
+        for fault_name, frequency in bearing_frequencies.items():
+            if frequency <= ENVELOPE_MAX_FREQUENCY:
+                ax.axvline(
+                    frequency,
+                    linestyle="--",
+                    alpha=0.7,
+                    label=f"{fault_name}: {frequency:.1f} Hz"
+                )
 
     ax.set_title(f"{class_name} Envelope Spectrum - File {file_id}")
     ax.set_xlabel("Frequency (Hz)")
@@ -413,6 +426,51 @@ def save_peak_results(results):
     print(f"Saved peak analysis: {output_path}")
 
 
+# Save harmonic comparison results
+def save_harmonic_results(results):
+    output_path = (
+        RESULTS_DIR / "analysis" / "harmonic_analysis.csv"
+    )
+
+    with open(output_path, "w", newline="") as file:
+        fieldnames = [
+            "class",
+            "file",
+            "rpm",
+            "fault_frequency",
+            "harmonic",
+            "expected_frequency",
+            "detected_frequency",
+            "difference",
+            "amplitude"
+        ]
+
+        writer = csv.DictWriter(file, fieldnames=fieldnames)
+        writer.writeheader()
+
+        for class_name, result in results.items():
+            comparisons = result["comparisons"]
+
+            if comparisons is None:
+                continue
+
+            for fault_name, comparison in comparisons.items():
+                for match in comparison["matches"]:
+                    writer.writerow({
+                        "class": class_name,
+                        "file": result["file_id"],
+                        "rpm": result["rpm"],
+                        "fault_frequency": fault_name,
+                        "harmonic": match["harmonic"],
+                        "expected_frequency": match["expected"],
+                        "detected_frequency": match["detected"],
+                        "difference": match["difference"],
+                        "amplitude": match["amplitude"]
+                    })
+
+    print(f"Saved harmonic analysis: {output_path}")
+    
+
 # Analyze representative recordings using FFT
 def analyze_fft():
     results = {}
@@ -464,8 +522,12 @@ def analyze_envelope():
         # Extract RPM from MATLAB metadata
         rpm = get_rpm(file_id)
 
-        # Calculate theoretical bearing frequencies
-        bearing_frequencies = calculate_bearing_frequencies(rpm)
+        # Calculate theoretical bearing frequencies if RPM is available
+        bearing_frequencies = (
+            calculate_bearing_frequencies(rpm)
+            if rpm is not None
+            else None
+        )
 
         # Isolate high-frequency vibrations
         filtered_signal = bandpass_filter(signal)
@@ -482,10 +544,11 @@ def analyze_envelope():
             amplitudes
         )
 
-        # Compare detected peaks with theoretical frequencies
-        comparisons = compare_fault_frequencies(
-            peaks,
-            bearing_frequencies
+        # Compare detected peaks with theoretical frequencies if available
+        comparisons = (
+            compare_fault_frequencies(peaks, bearing_frequencies)
+            if bearing_frequencies is not None
+            else None
         )
 
         results[class_name] = {
@@ -506,13 +569,20 @@ def analyze_envelope():
             bearing_frequencies
         )
 
-        print(f"\n  RPM: {rpm:.0f}")
+        if rpm is not None:
+            print(f"\n  RPM: {rpm:.0f}")
+        else:
+            print("\n  RPM: Unavailable")
+
         print(f"  Filter range: {LOW_CUT}-{HIGH_CUT} Hz")
 
-        print("\n  THEORETICAL BEARING FREQUENCIES")
+        if bearing_frequencies is not None:
+            print("\n  THEORETICAL BEARING FREQUENCIES")
 
-        for name, frequency in bearing_frequencies.items():
-            print(f"    {name}: {frequency:.2f} Hz")
+            for name, frequency in bearing_frequencies.items():
+                print(f"    {name}: {frequency:.2f} Hz")
+        else:
+            print("\n  Theoretical bearing frequencies skipped (RPM unavailable)")
 
         print("\n  DETECTED ENVELOPE PEAKS")
 
@@ -522,25 +592,27 @@ def analyze_envelope():
                 f" | Amplitude: {peak['amplitude']:.6f}"
             )
 
-        print("\n  FREQUENCY COMPARISON")
+        if comparisons is not None:
+            print("\n  HARMONIC FREQUENCY COMPARISON")
 
-        for name, comparison in comparisons.items():
-            if comparison is None:
-                continue
+            for name, comparison in comparisons.items():
+                print(f"\n    {name}:")
+                print(
+                    f"      Fundamental: "
+                    f"{comparison['fundamental']:.2f} Hz"
+                )
 
-            status = (
-                "MATCH"
-                if comparison["match"]
-                else "NO MATCH"
-            )
-
-            print(
-                f"    {name}: "
-                f"Expected {comparison['expected']:.2f} Hz | "
-                f"Nearest peak {comparison['detected']:.2f} Hz | "
-                f"Difference {comparison['difference']:.2f} Hz | "
-                f"{status}"
-            )
+                if comparison["matches"]:
+                    for match in comparison["matches"]:
+                        print(
+                            f"      {match['harmonic']}x | "
+                            f"Expected: {match['expected']:.2f} Hz | "
+                            f"Detected: {match['detected']:.2f} Hz | "
+                            f"Difference: {match['difference']:.2f} Hz | "
+                            f"Amplitude: {match['amplitude']:.6f}"
+                        )
+                else:
+                    print("      No harmonic matches detected")
 
     plot_envelope_comparison(results)
 
@@ -562,6 +634,7 @@ def main():
 
     # Save detected peaks
     save_peak_results(envelope_results)
+    save_harmonic_results(envelope_results)
 
     print("\n" + "=" * 60)
     print("SIGNAL ANALYSIS COMPLETE")
