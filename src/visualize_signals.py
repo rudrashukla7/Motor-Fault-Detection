@@ -17,7 +17,7 @@ file = 3  # Change this to select a different file ID (0-3)
 FILES = {
     "Normal": {
         "file_id": 97+file,
-        "sample_rate": 48000,
+        "sample_rate": 12000,
     },
     "Inner Race": {
         "file_id": 105+file,
