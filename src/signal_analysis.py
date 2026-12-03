@@ -1,4 +1,3 @@
-
 from pathlib import Path
 import csv
 
@@ -7,6 +6,7 @@ import matplotlib.pyplot as plt
 
 from scipy.io import loadmat
 from scipy.signal import butter, sosfiltfilt, hilbert, find_peaks
+from scipy.stats import kurtosis, skew
 
 
 # Project paths
@@ -18,11 +18,11 @@ RESULTS_DIR = ROOT_DIR / "results"
 # Dataset configuration
 SAMPLE_RATE = 12000
 
-REPRESENTATIVE_FILES = {
-    "Normal": 98,
-    "Inner Race": 106,
-    "Ball": 119,
-    "Outer Race": 131
+DATASET_FILES = {
+    "Normal": [97, 98, 99, 100],
+    "Inner Race": [105, 106, 107, 108],
+    "Ball": [118, 119, 120, 121],
+    "Outer Race": [130, 131, 132, 133]
 }
 
 
@@ -97,6 +97,25 @@ def get_rpm(file_id):
         raise ValueError(f"Invalid RPM value in {file_path.name}")
 
     return rpm
+
+
+# Calculate time-domain features
+def calculate_time_domain_features(signal):
+    rms = np.sqrt(np.mean(signal ** 2))
+
+    return {
+        "mean": float(np.mean(signal)),
+        "std": float(np.std(signal)),
+        "rms": float(rms),
+        "peak_to_peak": float(np.ptp(signal)),
+        "kurtosis": float(kurtosis(signal)),
+        "skewness": float(skew(signal)),
+        "crest_factor": (
+            float(np.max(np.abs(signal)) / rms)
+            if rms > 0
+            else None
+        )
+    }
 
 
 # Calculate theoretical bearing defect frequencies
@@ -189,7 +208,7 @@ def plot_fft(frequencies, amplitudes, class_name, file_id):
 
     output_path = (
         RESULTS_DIR / "fft"
-        / f"{class_name.lower().replace(' ', '_')}_fft.png"
+        / f"{class_name.lower().replace(' ', '_')}_{file_id}_fft.png"
     )
 
     fig.savefig(output_path, dpi=300)
@@ -200,19 +219,26 @@ def plot_fft(frequencies, amplitudes, class_name, file_id):
 
 # Plot combined FFT comparison
 def plot_fft_comparison(results):
-    fig, axes = plt.subplots(4, 1, figsize=(12, 12))
+    fig, axes = plt.subplots(4, 4, figsize=(20, 14))
+    axes = axes.flatten()
 
-    for ax, (class_name, result) in zip(axes, results.items()):
-        ax.plot(result["frequencies"], result["amplitudes"])
+    for ax, result in zip(axes, results.values()):
+        ax.plot(
+            result["frequencies"],
+            result["amplitudes"]
+        )
 
-        ax.set_title(class_name)
+        ax.set_title(
+            f"{result['class_name']} - File {result['file_id']}"
+        )
         ax.set_ylabel("Amplitude")
         ax.set_xlim(0, SAMPLE_RATE / 2)
         ax.grid(True)
 
-    axes[-1].set_xlabel("Frequency (Hz)")
+    for ax in axes:
+        ax.set_xlabel("Frequency (Hz)")
 
-    fig.suptitle("Bearing Fault FFT Comparison")
+    fig.suptitle("Bearing Fault FFT Comparison - All Recordings")
     fig.tight_layout()
 
     output_path = RESULTS_DIR / "fft" / "fft_comparison.png"
@@ -255,15 +281,105 @@ def calculate_envelope_spectrum(envelope):
     return calculate_fft(envelope)
 
 
+# Calculate envelope and envelope-spectrum features
+def calculate_envelope_features(envelope, frequencies, amplitudes):
+    envelope_rms = np.sqrt(np.mean(envelope ** 2))
+    envelope_kurtosis = kurtosis(envelope)
+
+    # Restrict spectrum features to the envelope analysis range
+    mask = (
+        (frequencies > 0)
+        & (frequencies <= ENVELOPE_MAX_FREQUENCY)
+    )
+
+    spectrum_frequencies = frequencies[mask]
+    spectrum_amplitudes = amplitudes[mask]
+
+    if len(spectrum_amplitudes) == 0:
+        return {
+            "envelope_rms": float(envelope_rms),
+            "envelope_kurtosis": float(envelope_kurtosis),
+            "dominant_envelope_frequency": None,
+            "max_envelope_amplitude": None,
+            "spectral_centroid": None,
+            "spectral_entropy": None
+        }
+
+    # Find dominant envelope frequency
+    dominant_index = np.argmax(spectrum_amplitudes)
+
+    dominant_frequency = spectrum_frequencies[dominant_index]
+    max_amplitude = spectrum_amplitudes[dominant_index]
+
+    # Calculate spectral centroid
+    amplitude_sum = np.sum(spectrum_amplitudes)
+
+    spectral_centroid = (
+        np.sum(spectrum_frequencies * spectrum_amplitudes)
+        / amplitude_sum
+        if amplitude_sum > 0
+        else None
+    )
+
+    # Calculate normalized spectral entropy using spectral power
+    power = spectrum_amplitudes ** 2
+    total_power = np.sum(power)
+
+    if total_power > 0 and len(power) > 1:
+        probabilities = power / total_power
+        probabilities = probabilities[probabilities > 0]
+
+        spectral_entropy = (
+            -np.sum(probabilities * np.log2(probabilities))
+            / np.log2(len(power))
+        )
+    else:
+        spectral_entropy = None
+
+    return {
+        "envelope_rms": float(envelope_rms),
+        "envelope_kurtosis": float(envelope_kurtosis),
+        "dominant_envelope_frequency": float(dominant_frequency),
+        "max_envelope_amplitude": float(max_amplitude),
+        "spectral_centroid": (
+            float(spectral_centroid)
+            if spectral_centroid is not None
+            else None
+        ),
+        "spectral_entropy": (
+            float(spectral_entropy)
+            if spectral_entropy is not None
+            else None
+        )
+    }
+
+
 # Detect prominent peaks in envelope spectrum
 def find_spectral_peaks(frequencies, amplitudes):
+    # Restrict peak detection to the envelope analysis range
+    mask = (
+        (frequencies > 0)
+        & (frequencies <= ENVELOPE_MAX_FREQUENCY)
+    )
+
+    spectrum_frequencies = frequencies[mask]
+    spectrum_amplitudes = amplitudes[mask]
+
+    if (
+        len(spectrum_amplitudes) == 0
+        or np.max(spectrum_amplitudes) <= 0
+    ):
+        return []
+
     peaks, properties = find_peaks(
-        amplitudes,
-        prominence=np.max(amplitudes) * PEAK_PROMINENCE
+        spectrum_amplitudes,
+        prominence=np.max(spectrum_amplitudes) * PEAK_PROMINENCE
     )
 
     # Sort peaks by amplitude
-    sorted_indices = np.argsort(amplitudes[peaks])[::-1]
+    sorted_indices = np.argsort(
+        spectrum_amplitudes[peaks]
+    )[::-1]
 
     peaks = peaks[sorted_indices[:MAX_DETECTED_PEAKS]]
 
@@ -271,8 +387,8 @@ def find_spectral_peaks(frequencies, amplitudes):
 
     for peak in peaks:
         results.append({
-            "frequency": frequencies[peak],
-            "amplitude": amplitudes[peak]
+            "frequency": spectrum_frequencies[peak],
+            "amplitude": spectrum_amplitudes[peak]
         })
 
     return results
@@ -356,7 +472,7 @@ def plot_envelope_spectrum(
 
     output_path = (
         RESULTS_DIR / "envelope"
-        / f"{class_name.lower().replace(' ', '_')}_envelope.png"
+        / f"{class_name.lower().replace(' ', '_')}_{file_id}_envelope.png"
     )
 
     fig.savefig(output_path, dpi=300)
@@ -367,22 +483,28 @@ def plot_envelope_spectrum(
 
 # Plot combined envelope spectrum comparison
 def plot_envelope_comparison(results):
-    fig, axes = plt.subplots(4, 1, figsize=(12, 12))
+    fig, axes = plt.subplots(4, 4, figsize=(20, 14))
+    axes = axes.flatten()
 
-    for ax, (class_name, result) in zip(axes, results.items()):
+    for ax, result in zip(axes, results.values()):
         ax.plot(
             result["frequencies"],
             result["amplitudes"]
         )
 
-        ax.set_title(class_name)
+        ax.set_title(
+            f"{result['class_name']} - File {result['file_id']}"
+        )
         ax.set_ylabel("Amplitude")
         ax.set_xlim(0, ENVELOPE_MAX_FREQUENCY)
         ax.grid(True)
 
-    axes[-1].set_xlabel("Frequency (Hz)")
+    for ax in axes:
+        ax.set_xlabel("Frequency (Hz)")
 
-    fig.suptitle("Bearing Fault Envelope Spectrum Comparison")
+    fig.suptitle(
+        "Bearing Fault Envelope Comparison - All Recordings"
+    )
     fig.tight_layout()
 
     output_path = (
@@ -413,10 +535,10 @@ def save_peak_results(results):
         writer = csv.DictWriter(file, fieldnames=fieldnames)
         writer.writeheader()
 
-        for class_name, result in results.items():
+        for result in results.values():
             for peak in result["peaks"]:
                 writer.writerow({
-                    "class": class_name,
+                    "class": result["class_name"],
                     "file": result["file_id"],
                     "rpm": result["rpm"],
                     "peak_frequency": peak["frequency"],
@@ -448,7 +570,7 @@ def save_harmonic_results(results):
         writer = csv.DictWriter(file, fieldnames=fieldnames)
         writer.writeheader()
 
-        for class_name, result in results.items():
+        for result in results.values():
             comparisons = result["comparisons"]
 
             if comparisons is None:
@@ -457,7 +579,7 @@ def save_harmonic_results(results):
             for fault_name, comparison in comparisons.items():
                 for match in comparison["matches"]:
                     writer.writerow({
-                        "class": class_name,
+                        "class": result["class_name"],
                         "file": result["file_id"],
                         "rpm": result["rpm"],
                         "fault_frequency": fault_name,
@@ -469,9 +591,109 @@ def save_harmonic_results(results):
                     })
 
     print(f"Saved harmonic analysis: {output_path}")
-    
 
-# Analyze representative recordings using FFT
+
+# Save recording-level feature summary
+def save_feature_summary(results):
+    output_path = (
+        RESULTS_DIR / "analysis" / "fault_feature_summary.csv"
+    )
+
+    fieldnames = [
+        "class",
+        "file",
+        "rpm",
+
+        # Time-domain features
+        "mean",
+        "std",
+        "rms",
+        "peak_to_peak",
+        "kurtosis",
+        "skewness",
+        "crest_factor",
+
+        # Envelope features
+        "envelope_rms",
+        "envelope_kurtosis",
+        "dominant_envelope_frequency",
+        "max_envelope_amplitude",
+        "spectral_centroid",
+        "spectral_entropy",
+
+        # Harmonic features
+        "ftf_harmonic_count",
+        "bpfo_harmonic_count",
+        "bpfi_harmonic_count",
+        "bsf_harmonic_count",
+
+        # Fundamental amplitudes
+        "ftf_fundamental_amplitude",
+        "bpfo_fundamental_amplitude",
+        "bpfi_fundamental_amplitude",
+        "bsf_fundamental_amplitude"
+    ]
+
+    with open(output_path, "w", newline="") as file:
+        writer = csv.DictWriter(file, fieldnames=fieldnames)
+        writer.writeheader()
+
+        for result in results.values():
+            row = {
+                "class": result["class_name"],
+                "file": result["file_id"],
+                "rpm": result["rpm"]
+            }
+
+            # Add time-domain features
+            row.update(result["time_features"])
+
+            # Add envelope features
+            row.update(result["envelope_features"])
+
+            # Add harmonic features
+            comparisons = result["comparisons"]
+
+            for fault_name in ["FTF", "BPFO", "BPFI", "BSF"]:
+                count_column = (
+                    f"{fault_name.lower()}_harmonic_count"
+                )
+
+                amplitude_column = (
+                    f"{fault_name.lower()}_fundamental_amplitude"
+                )
+
+                if comparisons is None:
+                    row[count_column] = None
+                    row[amplitude_column] = None
+                    continue
+
+                matches = comparisons[fault_name]["matches"]
+
+                # Count detected harmonic matches
+                row[count_column] = len(matches)
+
+                # Extract fundamental amplitude if detected
+                fundamental_match = next(
+                    (
+                        match for match in matches
+                        if match["harmonic"] == 1
+                    ),
+                    None
+                )
+
+                row[amplitude_column] = (
+                    fundamental_match["amplitude"]
+                    if fundamental_match is not None
+                    else None
+                )
+
+            writer.writerow(row)
+
+    print(f"Saved feature summary: {output_path}")
+
+
+# Analyze all recordings using FFT
 def analyze_fft():
     results = {}
 
@@ -479,34 +701,37 @@ def analyze_fft():
     print("FFT ANALYSIS")
     print("=" * 60)
 
-    for class_name, file_id in REPRESENTATIVE_FILES.items():
-        print(f"\nAnalyzing {file_id}.mat | Class: {class_name}")
+    for class_name, file_ids in DATASET_FILES.items():
+        for file_id in file_ids:
+            print(f"\nAnalyzing {file_id}.mat | Class: {class_name}")
 
-        signal = load_signal(file_id)
+            signal = load_signal(file_id)
 
-        frequencies, amplitudes = calculate_fft(signal)
+            frequencies, amplitudes = calculate_fft(signal)
 
-        results[class_name] = {
-            "frequencies": frequencies,
-            "amplitudes": amplitudes
-        }
+            results[file_id] = {
+                "class_name": class_name,
+                "file_id": file_id,
+                "frequencies": frequencies,
+                "amplitudes": amplitudes
+            }
 
-        plot_fft(
-            frequencies,
-            amplitudes,
-            class_name,
-            file_id
-        )
+            plot_fft(
+                frequencies,
+                amplitudes,
+                class_name,
+                file_id
+            )
 
-        print(f"  Signal samples: {len(signal):,}")
-        print(f"  Duration: {len(signal) / SAMPLE_RATE:.2f} seconds")
+            print(f"  Signal samples: {len(signal):,}")
+            print(f"  Duration: {len(signal) / SAMPLE_RATE:.2f} seconds")
 
     plot_fft_comparison(results)
 
     return results
 
 
-# Analyze representative recordings using envelope analysis
+# Analyze all recordings using envelope analysis
 def analyze_envelope():
     results = {}
 
@@ -514,105 +739,122 @@ def analyze_envelope():
     print("ENVELOPE ANALYSIS")
     print("=" * 60)
 
-    for class_name, file_id in REPRESENTATIVE_FILES.items():
-        print(f"\nAnalyzing {file_id}.mat | Class: {class_name}")
+    for class_name, file_ids in DATASET_FILES.items():
+        for file_id in file_ids:
+            print(f"\nAnalyzing {file_id}.mat | Class: {class_name}")
 
-        signal = load_signal(file_id)
+            signal = load_signal(file_id)
 
-        # Extract RPM from MATLAB metadata
-        rpm = get_rpm(file_id)
+            # Calculate time-domain features
+            time_features = calculate_time_domain_features(signal)
 
-        # Calculate theoretical bearing frequencies if RPM is available
-        bearing_frequencies = (
-            calculate_bearing_frequencies(rpm)
-            if rpm is not None
-            else None
-        )
+            # Extract RPM from MATLAB metadata
+            rpm = get_rpm(file_id)
 
-        # Isolate high-frequency vibrations
-        filtered_signal = bandpass_filter(signal)
-
-        # Extract vibration envelope
-        envelope = calculate_envelope(filtered_signal)
-
-        # Calculate envelope frequency spectrum
-        frequencies, amplitudes = calculate_envelope_spectrum(envelope)
-
-        # Detect prominent peaks
-        peaks = find_spectral_peaks(
-            frequencies,
-            amplitudes
-        )
-
-        # Compare detected peaks with theoretical frequencies if available
-        comparisons = (
-            compare_fault_frequencies(peaks, bearing_frequencies)
-            if bearing_frequencies is not None
-            else None
-        )
-
-        results[class_name] = {
-            "file_id": file_id,
-            "rpm": rpm,
-            "frequencies": frequencies,
-            "amplitudes": amplitudes,
-            "bearing_frequencies": bearing_frequencies,
-            "peaks": peaks,
-            "comparisons": comparisons
-        }
-
-        plot_envelope_spectrum(
-            frequencies,
-            amplitudes,
-            class_name,
-            file_id,
-            bearing_frequencies
-        )
-
-        if rpm is not None:
-            print(f"\n  RPM: {rpm:.0f}")
-        else:
-            print("\n  RPM: Unavailable")
-
-        print(f"  Filter range: {LOW_CUT}-{HIGH_CUT} Hz")
-
-        if bearing_frequencies is not None:
-            print("\n  THEORETICAL BEARING FREQUENCIES")
-
-            for name, frequency in bearing_frequencies.items():
-                print(f"    {name}: {frequency:.2f} Hz")
-        else:
-            print("\n  Theoretical bearing frequencies skipped (RPM unavailable)")
-
-        print("\n  DETECTED ENVELOPE PEAKS")
-
-        for peak in peaks:
-            print(
-                f"    {peak['frequency']:.2f} Hz"
-                f" | Amplitude: {peak['amplitude']:.6f}"
+            # Calculate theoretical bearing frequencies if RPM is available
+            bearing_frequencies = (
+                calculate_bearing_frequencies(rpm)
+                if rpm is not None
+                else None
             )
 
-        if comparisons is not None:
-            print("\n  HARMONIC FREQUENCY COMPARISON")
+            # Isolate high-frequency vibrations
+            filtered_signal = bandpass_filter(signal)
 
-            for name, comparison in comparisons.items():
-                print(f"\n    {name}:")
+            # Extract vibration envelope
+            envelope = calculate_envelope(filtered_signal)
+
+            # Calculate envelope frequency spectrum
+            frequencies, amplitudes = calculate_envelope_spectrum(envelope)
+
+            # Calculate envelope features
+            envelope_features = calculate_envelope_features(
+                envelope,
+                frequencies,
+                amplitudes
+            )
+
+            # Detect prominent peaks
+            peaks = find_spectral_peaks(
+                frequencies,
+                amplitudes
+            )
+
+            # Compare detected peaks with theoretical frequencies
+            comparisons = (
+                compare_fault_frequencies(peaks, bearing_frequencies)
+                if bearing_frequencies is not None
+                else None
+            )
+
+            results[file_id] = {
+                "class_name": class_name,
+                "file_id": file_id,
+                "rpm": rpm,
+                "frequencies": frequencies,
+                "amplitudes": amplitudes,
+                "bearing_frequencies": bearing_frequencies,
+                "peaks": peaks,
+                "comparisons": comparisons,
+                "time_features": time_features,
+                "envelope_features": envelope_features
+            }
+
+            plot_envelope_spectrum(
+                frequencies,
+                amplitudes,
+                class_name,
+                file_id,
+                bearing_frequencies
+            )
+
+            if rpm is not None:
+                print(f"\n  RPM: {rpm:.0f}")
+            else:
+                print("\n  RPM: Unavailable")
+
+            print(f"  Filter range: {LOW_CUT}-{HIGH_CUT} Hz")
+
+            if bearing_frequencies is not None:
+                print("\n  THEORETICAL BEARING FREQUENCIES")
+
+                for name, frequency in bearing_frequencies.items():
+                    print(f"    {name}: {frequency:.2f} Hz")
+            else:
                 print(
-                    f"      Fundamental: "
-                    f"{comparison['fundamental']:.2f} Hz"
+                    "\n  Theoretical bearing frequencies skipped "
+                    "(RPM unavailable)"
                 )
 
-                if comparison["matches"]:
-                    for match in comparison["matches"]:
-                        print(
-                            f"      {match['harmonic']}x | "
-                            f"Expected: {match['expected']:.2f} Hz | "
-                            f"Detected: {match['detected']:.2f} Hz | "
-                            f"Difference: {match['difference']:.2f} Hz | "
-                            f"Amplitude: {match['amplitude']:.6f}"
-                        )
-                else:
-                    print("      No harmonic matches detected")
+            print("\n  DETECTED ENVELOPE PEAKS")
+
+            for peak in peaks:
+                print(
+                    f"    {peak['frequency']:.2f} Hz"
+                    f" | Amplitude: {peak['amplitude']:.6f}"
+                )
+
+            if comparisons is not None:
+                print("\n  HARMONIC FREQUENCY COMPARISON")
+
+                for name, comparison in comparisons.items():
+                    print(f"\n    {name}:")
+                    print(
+                        f"      Fundamental: "
+                        f"{comparison['fundamental']:.2f} Hz"
+                    )
+
+                    if comparison["matches"]:
+                        for match in comparison["matches"]:
+                            print(
+                                f"      {match['harmonic']}x | "
+                                f"Expected: {match['expected']:.2f} Hz | "
+                                f"Detected: {match['detected']:.2f} Hz | "
+                                f"Difference: {match['difference']:.2f} Hz | "
+                                f"Amplitude: {match['amplitude']:.6f}"
+                            )
+                    else:
+                        print("      No harmonic matches detected")
 
     plot_envelope_comparison(results)
 
@@ -634,7 +876,12 @@ def main():
 
     # Save detected peaks
     save_peak_results(envelope_results)
+
+    # Save harmonic comparisons
     save_harmonic_results(envelope_results)
+
+    # Save recording-level feature summary
+    save_feature_summary(envelope_results)
 
     print("\n" + "=" * 60)
     print("SIGNAL ANALYSIS COMPLETE")
