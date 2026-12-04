@@ -1,0 +1,4 @@
+model,accuracy,balanced_accuracy,macro_f1
+Random Forest,1.0,1.0,1.0
+Extra Trees,1.0,1.0,1.0
+SVM,1.0,1.0,1.0

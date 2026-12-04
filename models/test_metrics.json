@@ -1,0 +1,48 @@
+{
+    "selected_model": "Random Forest",
+    "test_accuracy": 1.0,
+    "test_balanced_accuracy": 1.0,
+    "test_macro_f1": 1.0,
+    "training_windows": 1693,
+    "test_windows": 645,
+    "number_of_features": 62,
+    "classification_report": {
+        "Normal": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 427.0
+        },
+        "Inner Race": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 73.0
+        },
+        "Ball": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 72.0
+        },
+        "Outer Race": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 73.0
+        },
+        "accuracy": 1.0,
+        "macro avg": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 645.0
+        },
+        "weighted avg": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 645.0
+        }
+    }
+}
