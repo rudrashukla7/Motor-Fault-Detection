@@ -8,6 +8,34 @@ from scipy.io import loadmat
 from scipy.signal import butter, sosfiltfilt, hilbert, find_peaks
 from scipy.stats import kurtosis, skew
 
+# Approximate RPM from CWRU operating-condition tables.
+# Used only when RPM metadata is missing from the MATLAB file.
+APPROX_RPM_BY_FILE = {
+    # Normal
+    97: 1797.0,
+    98: 1772.0,
+    99: 1750.0,
+    100: 1730.0,
+
+    # Inner Race
+    105: 1797.0,
+    106: 1772.0,
+    107: 1750.0,
+    108: 1730.0,
+
+    # Ball
+    118: 1797.0,
+    119: 1772.0,
+    120: 1750.0,
+    121: 1730.0,
+
+    # Outer Race
+    130: 1797.0,
+    131: 1772.0,
+    132: 1750.0,
+    133: 1730.0
+}
+
 
 # Project paths
 ROOT_DIR = Path(__file__).resolve().parents[1]
@@ -64,7 +92,7 @@ def load_signal(file_id):
     return signal.astype(np.float64)
 
 
-# Load RPM from MATLAB metadata
+# Load RPM from MATLAB metadata or CWRU operating-condition table
 def get_rpm(file_id):
     file_path = DATA_DIR / f"{file_id}.mat"
 
@@ -83,13 +111,19 @@ def get_rpm(file_id):
 
         if len(rpm_keys) == 1:
             rpm_key = rpm_keys[0]
-            print(
-                f"  Warning: Using metadata key {rpm_key} "
-                f"instead of the expected key"
-            )
+
         else:
-            print(f"  RPM metadata unavailable for {file_path.name}")
-            return None
+            rpm = APPROX_RPM_BY_FILE.get(file_id)
+
+            if rpm is None:
+                print(f"RPM unavailable for {file_path.name}")
+                return None
+
+            print(
+                f"  Using approximate CWRU RPM of {rpm:.0f} "
+                f"for {file_path.name}"
+            )
+            return rpm
 
     rpm = float(np.asarray(data[rpm_key]).squeeze())
 
