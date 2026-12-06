@@ -1,0 +1,31 @@
+{
+    "file": "210.mat",
+    "signal_key": "X210_DE_time",
+    "sample_rate": 12000,
+    "rpm": 1774.0,
+    "signal_samples": 121556,
+    "windows_analyzed": 72,
+    "actual_class": "Inner Race",
+    "majority_prediction": "Inner Race",
+    "mean_probability_prediction": "Inner Race",
+    "prediction_counts": {
+        "Normal": 0,
+        "Inner Race": 68,
+        "Ball": 0,
+        "Outer Race": 4
+    },
+    "prediction_percentages": {
+        "Normal": 0.0,
+        "Inner Race": 94.44444444444444,
+        "Ball": 0.0,
+        "Outer Race": 5.555555555555555
+    },
+    "mean_class_probabilities": {
+        "Normal": 0.003657407407407407,
+        "Inner Race": 0.5253240740740741,
+        "Ball": 0.10314814814814814,
+        "Outer Race": 0.36787037037037035
+    },
+    "window_accuracy": 0.9444444444444444,
+    "recording_prediction_correct": true
+}
