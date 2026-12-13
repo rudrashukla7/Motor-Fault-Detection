@@ -5,7 +5,7 @@
     "test_macro_f1": 1.0,
     "training_windows": 1693,
     "test_windows": 645,
-    "number_of_features": 62,
+    "number_of_features": 53,
     "classification_report": {
         "Normal": {
             "precision": 1.0,

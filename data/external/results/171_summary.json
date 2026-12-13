@@ -1,0 +1,32 @@
+{
+    "file": "171.mat",
+    "signal_key": "X171_DE_time",
+    "sample_rate": 12000,
+    "rpm": 1752.0,
+    "signal_samples": 121846,
+    "windows_analyzed": 72,
+    "actual_class": "Inner Race",
+    "majority_prediction": "Inner Race",
+    "mean_probability_prediction": "Inner Race",
+    "prediction_counts": {
+        "Normal": 0,
+        "Inner Race": 56,
+        "Ball": 16,
+        "Outer Race": 0
+    },
+    "prediction_percentages": {
+        "Normal": 0.0,
+        "Inner Race": 77.77777777777779,
+        "Ball": 22.22222222222222,
+        "Outer Race": 0.0
+    },
+    "mean_class_probabilities": {
+        "Normal": 0.05125,
+        "Inner Race": 0.4136574074074074,
+        "Ball": 0.37472222222222223,
+        "Outer Race": 0.16037037037037039
+    },
+    "window_accuracy": 0.7777777777777778,
+    "recording_prediction_correct": true,
+    "mean_probability_prediction_correct": true
+}

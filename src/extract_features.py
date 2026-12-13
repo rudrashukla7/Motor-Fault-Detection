@@ -1,4 +1,3 @@
-
 from pathlib import Path
 import csv
 
@@ -117,41 +116,36 @@ ENVELOPE_BANDS = [
 
 
 # Output feature columns
+# CHANGED: raw amplitude features (mean, std, rms, peak_to_peak,
+# max_spectral_amplitude, envelope_mean, envelope_std, envelope_rms,
+# envelope_max_spectral_amplitude) were removed because they scale
+# with fault severity / signal gain.
 FEATURE_COLUMNS = [
-    # Time-domain features
-    "mean",
-    "std",
-    "rms",
-    "peak_to_peak",
+    # Time-domain features (scale-invariant)
     "kurtosis",
     "skewness",
     "crest_factor",
     "zero_crossing_rate",
 
-    # Raw vibration frequency-domain features
+    # Raw vibration frequency-domain features (scale-invariant)
     "dominant_frequency",
     "spectral_centroid",
     "spectral_bandwidth",
     "spectral_entropy",
     "spectral_rolloff",
     "spectral_flatness",
-    "max_spectral_amplitude",
 
-    # Envelope time-domain features
-    "envelope_mean",
-    "envelope_std",
-    "envelope_rms",
+    # Envelope time-domain features (scale-invariant)
     "envelope_kurtosis",
     "envelope_crest_factor",
 
-    # Envelope frequency-domain features
+    # Envelope frequency-domain features (scale-invariant)
     "envelope_dominant_frequency",
     "envelope_spectral_centroid",
     "envelope_spectral_bandwidth",
     "envelope_spectral_entropy",
     "envelope_spectral_rolloff",
     "envelope_spectral_flatness",
-    "envelope_max_spectral_amplitude",
 
     # Envelope frequency-band power ratios
     "envelope_band_power_0_50",
@@ -251,6 +245,7 @@ def load_recording(file_id):
 
 
 # Calculate time-domain features
+# CHANGED: only scale-invariant features are returned
 def calculate_time_domain_features(signal):
     rms = np.sqrt(np.mean(signal ** 2))
 
@@ -259,10 +254,6 @@ def calculate_time_domain_features(signal):
     )
 
     return {
-        "mean": float(np.mean(signal)),
-        "std": float(np.std(signal)),
-        "rms": float(rms),
-        "peak_to_peak": float(np.ptp(signal)),
         "kurtosis": float(kurtosis(signal)),
         "skewness": float(skew(signal)),
         "crest_factor": (
@@ -275,6 +266,7 @@ def calculate_time_domain_features(signal):
 
 
 # Calculate frequency-domain features
+# CHANGED: max_spectral_amplitude removed (amplitude-dependent)
 def calculate_spectrum_features(
     signal,
     prefix="",
@@ -324,8 +316,7 @@ def calculate_spectrum_features(
         "spectral_bandwidth",
         "spectral_entropy",
         "spectral_rolloff",
-        "spectral_flatness",
-        "max_spectral_amplitude"
+        "spectral_flatness"
     ]
 
     features = {
@@ -405,10 +396,7 @@ def calculate_spectrum_features(
         f"{prefix}spectral_bandwidth": float(spectral_bandwidth),
         f"{prefix}spectral_entropy": float(spectral_entropy),
         f"{prefix}spectral_rolloff": float(spectral_rolloff),
-        f"{prefix}spectral_flatness": float(spectral_flatness),
-        f"{prefix}max_spectral_amplitude": float(
-            np.max(spectrum_amplitudes)
-        )
+        f"{prefix}spectral_flatness": float(spectral_flatness)
     })
 
     # Calculate relative envelope power in frequency bands
@@ -473,6 +461,9 @@ def calculate_bearing_frequencies(rpm):
 
 
 # Calculate bearing harmonic features
+# CHANGED: harmonic amplitudes are divided by the mean envelope
+# amplitude in the analysed band (peak-to-background ratio), so they
+# no longer depend on signal gain / fault severity.
 def calculate_bearing_harmonic_features(envelope, rpm):
     features = {}
 
@@ -520,6 +511,19 @@ def calculate_bearing_harmonic_features(envelope, rpm):
     # Calculate frequency resolution
     frequency_resolution = SAMPLE_RATE / len(envelope)
 
+    # CHANGED: reference level for gain-independent harmonic ratios
+    reference_mask = (
+        (frequencies > 0)
+        & (frequencies <= ENVELOPE_MAX_FREQUENCY)
+    )
+
+    reference_level = float(np.mean(amplitudes[reference_mask]))
+
+    if reference_level <= 0:
+        raise ValueError(
+            "Envelope spectrum has no energy in the analysed band"
+        )
+
     for frequency_name, fundamental in bearing_frequencies.items():
         for harmonic in range(
             1,
@@ -553,8 +557,9 @@ def calculate_bearing_harmonic_features(envelope, rpm):
             )
 
             if np.any(mask):
+                # CHANGED: normalised by reference_level
                 features[feature_name] = float(
-                    np.max(amplitudes[mask])
+                    np.max(amplitudes[mask]) / reference_level
                 )
 
             else:
@@ -564,6 +569,7 @@ def calculate_bearing_harmonic_features(envelope, rpm):
 
 
 # Calculate all features for one window
+# CHANGED: raw envelope mean/std/rms are no longer returned
 def calculate_window_features(
     signal,
     envelope,
@@ -586,9 +592,6 @@ def calculate_window_features(
     envelope_rms = np.sqrt(np.mean(envelope ** 2))
 
     features.update({
-        "envelope_mean": float(np.mean(envelope)),
-        "envelope_std": float(np.std(envelope)),
-        "envelope_rms": float(envelope_rms),
         "envelope_kurtosis": float(kurtosis(envelope)),
         "envelope_crest_factor": (
             float(np.max(envelope) / envelope_rms)
