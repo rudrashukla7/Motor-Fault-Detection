@@ -322,10 +322,8 @@ def predict_recording(
         key=mean_probabilities.get
     )
 
-    # Create window-level prediction report
-    prediction_data = feature_data[
-        ["window_index", "start_sample", "end_sample"]
-    ].copy()
+    # Create window-level prediction report, including all extracted features
+    prediction_data = feature_data.copy()
 
     prediction_data["predicted_class"] = [
         class_names[int(label)]

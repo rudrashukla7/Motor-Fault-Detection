@@ -1,0 +1,31 @@
+{
+    "file": "198.mat",
+    "signal_key": "X198_DE_time",
+    "sample_rate": 12000,
+    "rpm": 1772.0,
+    "signal_samples": 122136,
+    "windows_analyzed": 72,
+    "actual_class": "Outer Race",
+    "majority_prediction": "Outer Race",
+    "mean_probability_prediction": "Outer Race",
+    "prediction_counts": {
+        "Normal": 0,
+        "Inner Race": 0,
+        "Ball": 0,
+        "Outer Race": 72
+    },
+    "prediction_percentages": {
+        "Normal": 0.0,
+        "Inner Race": 0.0,
+        "Ball": 0.0,
+        "Outer Race": 100.0
+    },
+    "mean_class_probabilities": {
+        "Normal": 0.004443494944680277,
+        "Inner Race": 0.006195238414386394,
+        "Ball": 0.04669874387295246,
+        "Outer Race": 0.9426625227679809
+    },
+    "window_accuracy": 1.0,
+    "recording_prediction_correct": true
+}

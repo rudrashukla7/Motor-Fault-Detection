@@ -1,0 +1,31 @@
+{
+    "file": "223.mat",
+    "signal_key": "X223_DE_time",
+    "sample_rate": 12000,
+    "rpm": 1774.0,
+    "signal_samples": 121701,
+    "windows_analyzed": 72,
+    "actual_class": "Ball",
+    "majority_prediction": "Ball",
+    "mean_probability_prediction": "Ball",
+    "prediction_counts": {
+        "Normal": 0,
+        "Inner Race": 2,
+        "Ball": 70,
+        "Outer Race": 0
+    },
+    "prediction_percentages": {
+        "Normal": 0.0,
+        "Inner Race": 2.7777777777777777,
+        "Ball": 97.22222222222221,
+        "Outer Race": 0.0
+    },
+    "mean_class_probabilities": {
+        "Normal": 0.003188827583446861,
+        "Inner Race": 0.08997955910813905,
+        "Ball": 0.8930746270698057,
+        "Outer Race": 0.013756986238608484
+    },
+    "window_accuracy": 0.9722222222222222,
+    "recording_prediction_correct": true
+}

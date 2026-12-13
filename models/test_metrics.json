@@ -1,48 +1,202 @@
 {
-    "selected_model": "Random Forest",
-    "test_accuracy": 1.0,
-    "test_balanced_accuracy": 1.0,
-    "test_macro_f1": 1.0,
-    "training_windows": 1693,
-    "test_windows": 645,
-    "number_of_features": 62,
-    "classification_report": {
-        "Normal": {
-            "precision": 1.0,
-            "recall": 1.0,
-            "f1-score": 1.0,
-            "support": 427.0
-        },
-        "Inner Race": {
-            "precision": 1.0,
-            "recall": 1.0,
-            "f1-score": 1.0,
-            "support": 73.0
-        },
-        "Ball": {
-            "precision": 1.0,
-            "recall": 1.0,
-            "f1-score": 1.0,
-            "support": 72.0
-        },
-        "Outer Race": {
-            "precision": 1.0,
-            "recall": 1.0,
-            "f1-score": 1.0,
-            "support": 73.0
-        },
+    "selected_model": "Reduced 50 - Logistic C=0.1",
+    "training_method": "recording-balanced supervised transfer using existing labelled external recordings",
+    "model_selection": "full-data leave-one-recording-out candidate selection; nested leave-one-recording-out results are saved separately",
+    "external_recordings_used_for_training": {
+        "171": "Inner Race",
+        "185": "Ball",
+        "198": "Outer Race",
+        "210": "Inner Race"
+    },
+    "original_test_recordings_untouched": [
+        "100",
+        "108",
+        "121",
+        "133"
+    ],
+    "original_feature_count": 62,
+    "selected_model_feature_count": 50,
+    "selected_model_features": [
+        "mean",
+        "std",
+        "rms",
+        "peak_to_peak",
+        "kurtosis",
+        "skewness",
+        "crest_factor",
+        "zero_crossing_rate",
+        "dominant_frequency",
+        "envelope_mean",
+        "envelope_std",
+        "envelope_rms",
+        "envelope_kurtosis",
+        "envelope_crest_factor",
+        "envelope_dominant_frequency",
+        "envelope_band_power_0_50",
+        "envelope_band_power_50_100",
+        "envelope_band_power_100_200",
+        "envelope_band_power_200_500",
+        "envelope_band_power_500_1000",
+        "ftf_harmonic_1",
+        "ftf_harmonic_2",
+        "ftf_harmonic_3",
+        "ftf_harmonic_4",
+        "ftf_harmonic_5",
+        "ftf_harmonic_6",
+        "ftf_harmonic_7",
+        "ftf_harmonic_8",
+        "bpfo_harmonic_1",
+        "bpfo_harmonic_2",
+        "bpfo_harmonic_3",
+        "bpfo_harmonic_4",
+        "bpfo_harmonic_5",
+        "bpfo_harmonic_6",
+        "bpfo_harmonic_7",
+        "bpfo_harmonic_8",
+        "bpfi_harmonic_1",
+        "bpfi_harmonic_2",
+        "bpfi_harmonic_3",
+        "bpfi_harmonic_4",
+        "bpfi_harmonic_5",
+        "bpfi_harmonic_6",
+        "bsf_harmonic_1",
+        "bsf_harmonic_2",
+        "bsf_harmonic_3",
+        "bsf_harmonic_4",
+        "bsf_harmonic_5",
+        "bsf_harmonic_6",
+        "bsf_harmonic_7",
+        "bsf_harmonic_8"
+    ],
+    "window_test_metrics": {
         "accuracy": 1.0,
-        "macro avg": {
-            "precision": 1.0,
-            "recall": 1.0,
-            "f1-score": 1.0,
-            "support": 645.0
+        "balanced_accuracy": 1.0,
+        "macro_f1": 1.0
+    },
+    "recording_test_metrics": {
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "macro_f1": 1.0
+    },
+    "test_recording_predictions": [
+        {
+            "file": "100",
+            "source": "test",
+            "actual_class": "Normal",
+            "actual_label": 0,
+            "predicted_class": "Normal",
+            "predicted_label": 0,
+            "windows": 427,
+            "correct": true,
+            "probability_normal": 0.9981538407174331,
+            "probability_inner_race": 1.2371727474326421e-06,
+            "probability_ball": 0.0013158113044170056,
+            "probability_outer_race": 0.0005291108054024396
         },
-        "weighted avg": {
-            "precision": 1.0,
-            "recall": 1.0,
-            "f1-score": 1.0,
-            "support": 645.0
+        {
+            "file": "108",
+            "source": "test",
+            "actual_class": "Inner Race",
+            "actual_label": 1,
+            "predicted_class": "Inner Race",
+            "predicted_label": 1,
+            "windows": 73,
+            "correct": true,
+            "probability_normal": 0.00015364542502163125,
+            "probability_inner_race": 0.9936187821682322,
+            "probability_ball": 0.002134672001293082,
+            "probability_outer_race": 0.0040929004054532795
+        },
+        {
+            "file": "121",
+            "source": "test",
+            "actual_class": "Ball",
+            "actual_label": 2,
+            "predicted_class": "Ball",
+            "predicted_label": 2,
+            "windows": 72,
+            "correct": true,
+            "probability_normal": 0.000731240108700584,
+            "probability_inner_race": 0.022477138718976882,
+            "probability_ball": 0.9474036579544354,
+            "probability_outer_race": 0.029387963217887295
+        },
+        {
+            "file": "133",
+            "source": "test",
+            "actual_class": "Outer Race",
+            "actual_label": 3,
+            "predicted_class": "Outer Race",
+            "predicted_label": 3,
+            "windows": 73,
+            "correct": true,
+            "probability_normal": 3.1163769795653545e-05,
+            "probability_inner_race": 0.017845738801282967,
+            "probability_ball": 0.017317253180373197,
+            "probability_outer_race": 0.9648058442485481
         }
-    }
+    ],
+    "full_data_candidate_comparison": [
+        {
+            "model": "Reduced 50 - Logistic C=0.1",
+            "features": 50,
+            "recording_accuracy": 0.875,
+            "recording_balanced_accuracy": 0.8875,
+            "recording_macro_f1": 0.8865079365079366,
+            "window_accuracy": 0.9015648662291772,
+            "window_balanced_accuracy": 0.8404232248363872,
+            "window_macro_f1": 0.8418236319504208
+        },
+        {
+            "model": "Reduced 50 - Extra Trees",
+            "features": 50,
+            "recording_accuracy": 0.875,
+            "recording_balanced_accuracy": 0.8875,
+            "recording_macro_f1": 0.8865079365079366,
+            "window_accuracy": 0.8990408884401817,
+            "window_balanced_accuracy": 0.8391340806353673,
+            "window_macro_f1": 0.8407228788394708
+        },
+        {
+            "model": "Reduced 50 - Random Forest",
+            "features": 50,
+            "recording_accuracy": 0.875,
+            "recording_balanced_accuracy": 0.875,
+            "recording_macro_f1": 0.8790584415584416,
+            "window_accuracy": 0.9126703685007572,
+            "window_balanced_accuracy": 0.8559122321712562,
+            "window_macro_f1": 0.8570486820819175
+        },
+        {
+            "model": "Full 62 - Logistic C=0.3",
+            "features": 62,
+            "recording_accuracy": 0.8125,
+            "recording_balanced_accuracy": 0.825,
+            "recording_macro_f1": 0.830952380952381,
+            "window_accuracy": 0.889954568399798,
+            "window_balanced_accuracy": 0.8235631463793119,
+            "window_macro_f1": 0.8265256341274856
+        },
+        {
+            "model": "Reduced 50 - Logistic C=1.0",
+            "features": 50,
+            "recording_accuracy": 0.8125,
+            "recording_balanced_accuracy": 0.825,
+            "recording_macro_f1": 0.8207070707070706,
+            "window_accuracy": 0.9025744573447754,
+            "window_balanced_accuracy": 0.841478636350493,
+            "window_macro_f1": 0.8428024596957366
+        },
+        {
+            "model": "Reduced 50 - Logistic C=0.3",
+            "features": 50,
+            "recording_accuracy": 0.8125,
+            "recording_balanced_accuracy": 0.825,
+            "recording_macro_f1": 0.8207070707070706,
+            "window_accuracy": 0.9000504795557799,
+            "window_balanced_accuracy": 0.8379967422000753,
+            "window_macro_f1": 0.8394315464897137
+        }
+    ],
+    "warning": "External training-fit predictions are in-sample. Use transfer_nested_cv_metrics.json and the nested outer-fold recording predictions to evaluate the model-selection procedure. The original test recordings were not used for fitting or selection."
 }

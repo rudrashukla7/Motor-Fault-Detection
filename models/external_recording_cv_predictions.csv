@@ -1,0 +1,5 @@
+file,source,actual_class,actual_label,predicted_class,predicted_label,windows,correct,probability_normal,probability_inner_race,probability_ball,probability_outer_race,outer_fold,selected_model,inner_recording_macro_f1,inner_recording_balanced_accuracy
+171,external,Inner Race,1,Ball,2,72,False,0.0024647179307375165,0.3418215026164277,0.4929311385135499,0.16278264093928468,10,Reduced 50 - Extra Trees,0.9365079365079365,0.9375
+185,external,Ball,2,Ball,2,72,True,0.06089218712194116,0.3267112127913397,0.36748281762164925,0.24491378246507015,11,Reduced 50 - Extra Trees,0.9285714285714286,0.9375
+198,external,Outer Race,3,Ball,2,72,False,0.0034032222539066206,0.0035039452136742355,0.9930541169309248,3.871560149447644e-05,12,Reduced 50 - Logistic C=1.0,1.0,1.0
+210,external,Inner Race,1,Ball,2,72,False,3.4906667068943724e-05,0.34917282646115777,0.5836919232265783,0.06710034364519485,13,Reduced 50 - Logistic C=0.1,0.9365079365079365,0.9375

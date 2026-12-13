@@ -1,4 +1,9 @@
-model,accuracy,balanced_accuracy,macro_f1
-Random Forest,1.0,1.0,1.0
-Extra Trees,1.0,1.0,1.0
-SVM,1.0,1.0,1.0
+model,recording_accuracy,recording_balanced_accuracy,recording_macro_f1,window_accuracy,window_balanced_accuracy,window_macro_f1,complexity_rank
+Power Logistic Regression (C=0.3),1.0,1.0,1.0,1.0,1.0,1.0,0
+Power Logistic Regression (C=1.0),1.0,1.0,1.0,1.0,1.0,1.0,1
+RBF SVM (C=1),1.0,1.0,1.0,1.0,1.0,1.0,2
+RBF SVM (C=10),1.0,1.0,1.0,1.0,1.0,1.0,3
+Extra Trees (leaf=5),1.0,1.0,1.0,1.0,1.0,1.0,4
+Random Forest (leaf=5),1.0,1.0,1.0,1.0,1.0,1.0,5
+Extra Trees (leaf=3),1.0,1.0,1.0,1.0,1.0,1.0,6
+Random Forest (leaf=3),1.0,1.0,1.0,1.0,1.0,1.0,7

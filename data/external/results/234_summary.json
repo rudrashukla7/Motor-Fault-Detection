@@ -1,0 +1,31 @@
+{
+    "file": "234.mat",
+    "signal_key": "X234_DE_time",
+    "sample_rate": 12000,
+    "rpm": 1796.0,
+    "signal_samples": 122426,
+    "windows_analyzed": 73,
+    "actual_class": "Outer Race",
+    "majority_prediction": "Inner Race",
+    "mean_probability_prediction": "Inner Race",
+    "prediction_counts": {
+        "Normal": 0,
+        "Inner Race": 48,
+        "Ball": 0,
+        "Outer Race": 25
+    },
+    "prediction_percentages": {
+        "Normal": 0.0,
+        "Inner Race": 65.75342465753424,
+        "Ball": 0.0,
+        "Outer Race": 34.24657534246575
+    },
+    "mean_class_probabilities": {
+        "Normal": 6.246886911106309e-06,
+        "Inner Race": 0.4919246956443167,
+        "Ball": 0.07508894216331134,
+        "Outer Race": 0.43298011530546093
+    },
+    "window_accuracy": 0.3424657534246575,
+    "recording_prediction_correct": false
+}

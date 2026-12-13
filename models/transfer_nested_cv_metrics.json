@@ -1,0 +1,274 @@
+{
+    "validation_method": "nested leave-one-recording-out cross-validation",
+    "outer_cv": "LeaveOneGroupOut grouped by recording",
+    "inner_cv": "LeaveOneGroupOut grouped by recording",
+    "outer_recordings": 16,
+    "candidate_models": [
+        "Full 62 - Logistic C=0.3",
+        "Reduced 50 - Logistic C=0.1",
+        "Reduced 50 - Logistic C=0.3",
+        "Reduced 50 - Logistic C=1.0",
+        "Reduced 50 - Extra Trees",
+        "Reduced 50 - Random Forest"
+    ],
+    "recording_metrics": {
+        "accuracy": 0.8125,
+        "balanced_accuracy": 0.8375,
+        "macro_f1": 0.8336038961038962
+    },
+    "window_metrics": {
+        "accuracy": 0.8546188793538617,
+        "balanced_accuracy": 0.7721178591049725,
+        "macro_f1": 0.7751282969404529
+    },
+    "recording_classification_report": {
+        "Normal": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 3.0
+        },
+        "Inner Race": {
+            "precision": 1.0,
+            "recall": 0.6,
+            "f1-score": 0.75,
+            "support": 5.0
+        },
+        "Ball": {
+            "precision": 0.5714285714285714,
+            "recall": 1.0,
+            "f1-score": 0.7272727272727273,
+            "support": 4.0
+        },
+        "Outer Race": {
+            "precision": 1.0,
+            "recall": 0.75,
+            "f1-score": 0.8571428571428571,
+            "support": 4.0
+        },
+        "accuracy": 0.8125,
+        "macro avg": {
+            "precision": 0.8928571428571428,
+            "recall": 0.8375,
+            "f1-score": 0.8336038961038962,
+            "support": 16.0
+        },
+        "weighted avg": {
+            "precision": 0.8928571428571428,
+            "recall": 0.8125,
+            "f1-score": 0.8179788961038962,
+            "support": 16.0
+        }
+    },
+    "recording_confusion_matrix": [
+        [
+            3,
+            0,
+            0,
+            0
+        ],
+        [
+            0,
+            3,
+            2,
+            0
+        ],
+        [
+            0,
+            0,
+            4,
+            0
+        ],
+        [
+            0,
+            0,
+            1,
+            3
+        ]
+    ],
+    "outer_fold_selected_models": [
+        {
+            "outer_fold": 1,
+            "heldout_file": "105",
+            "actual_class": "Inner Race",
+            "selected_model": "Reduced 50 - Logistic C=0.1",
+            "inner_recording_accuracy": 0.8666666666666667,
+            "inner_recording_balanced_accuracy": 0.875,
+            "inner_recording_macro_f1": 0.8785714285714287,
+            "inner_window_macro_f1": 0.8422844319583309,
+            "heldout_windows": 71
+        },
+        {
+            "outer_fold": 2,
+            "heldout_file": "106",
+            "actual_class": "Inner Race",
+            "selected_model": "Reduced 50 - Random Forest",
+            "inner_recording_accuracy": 0.8,
+            "inner_recording_balanced_accuracy": 0.8125,
+            "inner_recording_macro_f1": 0.8184523809523809,
+            "inner_window_macro_f1": 0.849225545811158,
+            "heldout_windows": 72
+        },
+        {
+            "outer_fold": 3,
+            "heldout_file": "107",
+            "actual_class": "Inner Race",
+            "selected_model": "Reduced 50 - Extra Trees",
+            "inner_recording_accuracy": 0.8666666666666667,
+            "inner_recording_balanced_accuracy": 0.875,
+            "inner_recording_macro_f1": 0.8785714285714287,
+            "inner_window_macro_f1": 0.8292443326326006,
+            "heldout_windows": 72
+        },
+        {
+            "outer_fold": 4,
+            "heldout_file": "118",
+            "actual_class": "Ball",
+            "selected_model": "Reduced 50 - Random Forest",
+            "inner_recording_accuracy": 0.8666666666666667,
+            "inner_recording_balanced_accuracy": 0.8541666666666666,
+            "inner_recording_macro_f1": 0.8582251082251082,
+            "inner_window_macro_f1": 0.8414701253523924,
+            "heldout_windows": 73
+        },
+        {
+            "outer_fold": 5,
+            "heldout_file": "119",
+            "actual_class": "Ball",
+            "selected_model": "Reduced 50 - Extra Trees",
+            "inner_recording_accuracy": 0.8666666666666667,
+            "inner_recording_balanced_accuracy": 0.8875,
+            "inner_recording_macro_f1": 0.8740079365079365,
+            "inner_window_macro_f1": 0.8200665263181166,
+            "heldout_windows": 72
+        },
+        {
+            "outer_fold": 6,
+            "heldout_file": "120",
+            "actual_class": "Ball",
+            "selected_model": "Reduced 50 - Extra Trees",
+            "inner_recording_accuracy": 0.8666666666666667,
+            "inner_recording_balanced_accuracy": 0.8875,
+            "inner_recording_macro_f1": 0.8740079365079365,
+            "inner_window_macro_f1": 0.8209440717287415,
+            "heldout_windows": 72
+        },
+        {
+            "outer_fold": 7,
+            "heldout_file": "130",
+            "actual_class": "Outer Race",
+            "selected_model": "Reduced 50 - Logistic C=0.1",
+            "inner_recording_accuracy": 0.8666666666666667,
+            "inner_recording_balanced_accuracy": 0.8666666666666666,
+            "inner_recording_macro_f1": 0.8722222222222222,
+            "inner_window_macro_f1": 0.8390856045891458,
+            "heldout_windows": 72
+        },
+        {
+            "outer_fold": 8,
+            "heldout_file": "131",
+            "actual_class": "Outer Race",
+            "selected_model": "Reduced 50 - Extra Trees",
+            "inner_recording_accuracy": 0.8666666666666667,
+            "inner_recording_balanced_accuracy": 0.8666666666666666,
+            "inner_recording_macro_f1": 0.8722222222222222,
+            "inner_window_macro_f1": 0.8232958393899497,
+            "heldout_windows": 73
+        },
+        {
+            "outer_fold": 9,
+            "heldout_file": "132",
+            "actual_class": "Outer Race",
+            "selected_model": "Reduced 50 - Extra Trees",
+            "inner_recording_accuracy": 0.8666666666666667,
+            "inner_recording_balanced_accuracy": 0.8666666666666666,
+            "inner_recording_macro_f1": 0.8722222222222222,
+            "inner_window_macro_f1": 0.8220161509222166,
+            "heldout_windows": 72
+        },
+        {
+            "outer_fold": 10,
+            "heldout_file": "171",
+            "actual_class": "Inner Race",
+            "selected_model": "Reduced 50 - Extra Trees",
+            "inner_recording_accuracy": 0.9333333333333333,
+            "inner_recording_balanced_accuracy": 0.9375,
+            "inner_recording_macro_f1": 0.9365079365079365,
+            "inner_window_macro_f1": 0.8974284265639562,
+            "heldout_windows": 72
+        },
+        {
+            "outer_fold": 11,
+            "heldout_file": "185",
+            "actual_class": "Ball",
+            "selected_model": "Reduced 50 - Extra Trees",
+            "inner_recording_accuracy": 0.9333333333333333,
+            "inner_recording_balanced_accuracy": 0.9375,
+            "inner_recording_macro_f1": 0.9285714285714286,
+            "inner_window_macro_f1": 0.9288537549407114,
+            "heldout_windows": 72
+        },
+        {
+            "outer_fold": 12,
+            "heldout_file": "198",
+            "actual_class": "Outer Race",
+            "selected_model": "Reduced 50 - Logistic C=1.0",
+            "inner_recording_accuracy": 1.0,
+            "inner_recording_balanced_accuracy": 1.0,
+            "inner_recording_macro_f1": 1.0,
+            "inner_window_macro_f1": 0.9709507874158849,
+            "heldout_windows": 72
+        },
+        {
+            "outer_fold": 13,
+            "heldout_file": "210",
+            "actual_class": "Inner Race",
+            "selected_model": "Reduced 50 - Logistic C=0.1",
+            "inner_recording_accuracy": 0.9333333333333333,
+            "inner_recording_balanced_accuracy": 0.9375,
+            "inner_recording_macro_f1": 0.9365079365079365,
+            "inner_window_macro_f1": 0.8837797203352193,
+            "heldout_windows": 72
+        },
+        {
+            "outer_fold": 14,
+            "heldout_file": "97",
+            "actual_class": "Normal",
+            "selected_model": "Reduced 50 - Logistic C=0.1",
+            "inner_recording_accuracy": 0.8666666666666667,
+            "inner_recording_balanced_accuracy": 0.8875,
+            "inner_recording_macro_f1": 0.8865079365079366,
+            "inner_window_macro_f1": 0.8439001655142228,
+            "heldout_windows": 191
+        },
+        {
+            "outer_fold": 15,
+            "heldout_file": "98",
+            "actual_class": "Normal",
+            "selected_model": "Reduced 50 - Logistic C=0.1",
+            "inner_recording_accuracy": 0.8666666666666667,
+            "inner_recording_balanced_accuracy": 0.8875,
+            "inner_recording_macro_f1": 0.8865079365079366,
+            "inner_window_macro_f1": 0.8475500483777517,
+            "heldout_windows": 426
+        },
+        {
+            "outer_fold": 16,
+            "heldout_file": "99",
+            "actual_class": "Normal",
+            "selected_model": "Reduced 50 - Logistic C=0.1",
+            "inner_recording_accuracy": 0.8666666666666667,
+            "inner_recording_balanced_accuracy": 0.8875,
+            "inner_recording_macro_f1": 0.8865079365079366,
+            "inner_window_macro_f1": 0.8604659045441959,
+            "heldout_windows": 427
+        }
+    ],
+    "selected_model_frequency": {
+        "Reduced 50 - Extra Trees": 7,
+        "Reduced 50 - Logistic C=0.1": 6,
+        "Reduced 50 - Random Forest": 2,
+        "Reduced 50 - Logistic C=1.0": 1
+    },
+    "note": "Each outer recording is excluded from both model fitting and inner model selection for its outer fold. These metrics evaluate the nested selection procedure, not the final model refitted on all model-selection recordings. Earlier human-guided feature choices are not undone by nested cross-validation."
+}
