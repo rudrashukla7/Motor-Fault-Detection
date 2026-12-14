@@ -1,6 +1,6 @@
 import sys
 import pandas as pd
-import extract_features as fe
+import src.features.extract_features as fe
 import predict_external as pe
 
 # usage: python src/diagnose.py 198.mat "Outer Race" Ball

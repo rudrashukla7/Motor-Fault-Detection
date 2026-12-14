@@ -1,7 +1,7 @@
 import numpy as np
 from scipy.signal import hilbert
 
-import extract_features as fe
+import src.features.extract_features as fe
 
 
 # Any recording works; 105 is an Inner Race file from the training set.

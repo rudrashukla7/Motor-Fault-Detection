@@ -9,7 +9,7 @@ import pandas as pd
 from scipy.io import loadmat
 from scipy.signal import hilbert
 
-import extract_features as feature_extractor
+import src.features.extract_features as feature_extractor
 
 
 # ============================================================
