@@ -1,0 +1,840 @@
+{
+    "total_files": 26,
+    "successful_files": 26,
+    "failed_files": 0,
+    "results": [
+        {
+            "file": "144.mat",
+            "signal_key": "X144_DE_time",
+            "sample_rate": 12000,
+            "rpm": 1797.0,
+            "signal_samples": 122281,
+            "windows_analyzed": 72,
+            "actual_class": "Outer Race",
+            "majority_prediction": "Outer Race",
+            "mean_probability_prediction": "Outer Race",
+            "prediction_counts": {
+                "Normal": 0,
+                "Inner Race": 0,
+                "Ball": 0,
+                "Outer Race": 72
+            },
+            "prediction_percentages": {
+                "Normal": 0.0,
+                "Inner Race": 0.0,
+                "Ball": 0.0,
+                "Outer Race": 100.0
+            },
+            "mean_class_probabilities": {
+                "Normal": 0.22212962962962965,
+                "Inner Race": 0.06361111111111112,
+                "Ball": 0.22023148148148147,
+                "Outer Race": 0.4940277777777778
+            },
+            "window_accuracy": 1.0,
+            "recording_prediction_correct": true,
+            "mean_probability_prediction_correct": true
+        },
+        {
+            "file": "145.mat",
+            "signal_key": "X145_DE_time",
+            "sample_rate": 12000,
+            "rpm": 1774.0,
+            "signal_samples": 121846,
+            "windows_analyzed": 72,
+            "actual_class": "Outer Race",
+            "majority_prediction": "Ball",
+            "mean_probability_prediction": "Ball",
+            "prediction_counts": {
+                "Normal": 0,
+                "Inner Race": 0,
+                "Ball": 72,
+                "Outer Race": 0
+            },
+            "prediction_percentages": {
+                "Normal": 0.0,
+                "Inner Race": 0.0,
+                "Ball": 100.0,
+                "Outer Race": 0.0
+            },
+            "mean_class_probabilities": {
+                "Normal": 0.2222222222222222,
+                "Inner Race": 0.06481481481481481,
+                "Ball": 0.41240740740740744,
+                "Outer Race": 0.3005555555555556
+            },
+            "window_accuracy": 0.0,
+            "recording_prediction_correct": false,
+            "mean_probability_prediction_correct": false
+        },
+        {
+            "file": "146.mat",
+            "signal_key": "X146_DE_time",
+            "sample_rate": 12000,
+            "rpm": 1751.0,
+            "signal_samples": 121556,
+            "windows_analyzed": 72,
+            "actual_class": "Outer Race",
+            "majority_prediction": "Outer Race",
+            "mean_probability_prediction": "Outer Race",
+            "prediction_counts": {
+                "Normal": 0,
+                "Inner Race": 0,
+                "Ball": 0,
+                "Outer Race": 72
+            },
+            "prediction_percentages": {
+                "Normal": 0.0,
+                "Inner Race": 0.0,
+                "Ball": 0.0,
+                "Outer Race": 100.0
+            },
+            "mean_class_probabilities": {
+                "Normal": 0.2178240740740741,
+                "Inner Race": 0.07027777777777779,
+                "Ball": 0.19291666666666668,
+                "Outer Race": 0.5189814814814814
+            },
+            "window_accuracy": 1.0,
+            "recording_prediction_correct": true,
+            "mean_probability_prediction_correct": true
+        },
+        {
+            "file": "147.mat",
+            "signal_key": "X147_DE_time",
+            "sample_rate": 12000,
+            "rpm": 1725.0,
+            "signal_samples": 122281,
+            "windows_analyzed": 72,
+            "actual_class": "Outer Race",
+            "majority_prediction": "Outer Race",
+            "mean_probability_prediction": "Outer Race",
+            "prediction_counts": {
+                "Normal": 0,
+                "Inner Race": 0,
+                "Ball": 0,
+                "Outer Race": 72
+            },
+            "prediction_percentages": {
+                "Normal": 0.0,
+                "Inner Race": 0.0,
+                "Ball": 0.0,
+                "Outer Race": 100.0
+            },
+            "mean_class_probabilities": {
+                "Normal": 0.18314814814814817,
+                "Inner Race": 0.07662037037037037,
+                "Ball": 0.20870370370370372,
+                "Outer Race": 0.5315277777777777
+            },
+            "window_accuracy": 1.0,
+            "recording_prediction_correct": true,
+            "mean_probability_prediction_correct": true
+        },
+        {
+            "file": "169.mat",
+            "signal_key": "X169_DE_time",
+            "sample_rate": 12000,
+            "rpm": 1796.0,
+            "signal_samples": 121846,
+            "windows_analyzed": 72,
+            "actual_class": "Inner Race",
+            "majority_prediction": "Inner Race",
+            "mean_probability_prediction": "Inner Race",
+            "prediction_counts": {
+                "Normal": 0,
+                "Inner Race": 72,
+                "Ball": 0,
+                "Outer Race": 0
+            },
+            "prediction_percentages": {
+                "Normal": 0.0,
+                "Inner Race": 100.0,
+                "Ball": 0.0,
+                "Outer Race": 0.0
+            },
+            "mean_class_probabilities": {
+                "Normal": 0.0,
+                "Inner Race": 0.8901388888888889,
+                "Ball": 0.03606481481481481,
+                "Outer Race": 0.0737962962962963
+            },
+            "window_accuracy": 1.0,
+            "recording_prediction_correct": true,
+            "mean_probability_prediction_correct": true
+        },
+        {
+            "file": "171.mat",
+            "signal_key": "X171_DE_time",
+            "sample_rate": 12000,
+            "rpm": 1752.0,
+            "signal_samples": 121846,
+            "windows_analyzed": 72,
+            "actual_class": "Inner Race",
+            "majority_prediction": "Inner Race",
+            "mean_probability_prediction": "Inner Race",
+            "prediction_counts": {
+                "Normal": 0,
+                "Inner Race": 72,
+                "Ball": 0,
+                "Outer Race": 0
+            },
+            "prediction_percentages": {
+                "Normal": 0.0,
+                "Inner Race": 100.0,
+                "Ball": 0.0,
+                "Outer Race": 0.0
+            },
+            "mean_class_probabilities": {
+                "Normal": 0.0,
+                "Inner Race": 0.9491666666666667,
+                "Ball": 0.013935185185185186,
+                "Outer Race": 0.036898148148148145
+            },
+            "window_accuracy": 1.0,
+            "recording_prediction_correct": true,
+            "mean_probability_prediction_correct": true
+        },
+        {
+            "file": "172.mat",
+            "signal_key": "X172_DE_time",
+            "sample_rate": 12000,
+            "rpm": 1728.0,
+            "signal_samples": 121701,
+            "windows_analyzed": 72,
+            "actual_class": "Inner Race",
+            "majority_prediction": "Inner Race",
+            "mean_probability_prediction": "Inner Race",
+            "prediction_counts": {
+                "Normal": 0,
+                "Inner Race": 72,
+                "Ball": 0,
+                "Outer Race": 0
+            },
+            "prediction_percentages": {
+                "Normal": 0.0,
+                "Inner Race": 100.0,
+                "Ball": 0.0,
+                "Outer Race": 0.0
+            },
+            "mean_class_probabilities": {
+                "Normal": 0.0025462962962962965,
+                "Inner Race": 0.8730555555555556,
+                "Ball": 0.05189814814814815,
+                "Outer Race": 0.07250000000000001
+            },
+            "window_accuracy": 1.0,
+            "recording_prediction_correct": true,
+            "mean_probability_prediction_correct": true
+        },
+        {
+            "file": "185.mat",
+            "signal_key": "X185_DE_time",
+            "sample_rate": 12000,
+            "rpm": 1796.0,
+            "signal_samples": 121846,
+            "windows_analyzed": 72,
+            "actual_class": "Ball",
+            "majority_prediction": "Ball",
+            "mean_probability_prediction": "Ball",
+            "prediction_counts": {
+                "Normal": 0,
+                "Inner Race": 0,
+                "Ball": 72,
+                "Outer Race": 0
+            },
+            "prediction_percentages": {
+                "Normal": 0.0,
+                "Inner Race": 0.0,
+                "Ball": 100.0,
+                "Outer Race": 0.0
+            },
+            "mean_class_probabilities": {
+                "Normal": 0.010601851851851852,
+                "Inner Race": 0.04037037037037036,
+                "Ball": 0.8131944444444446,
+                "Outer Race": 0.13583333333333336
+            },
+            "window_accuracy": 1.0,
+            "recording_prediction_correct": true,
+            "mean_probability_prediction_correct": true
+        },
+        {
+            "file": "187.mat",
+            "signal_key": "X187_DE_time",
+            "sample_rate": 12000,
+            "rpm": 1749.0,
+            "signal_samples": 121991,
+            "windows_analyzed": 72,
+            "actual_class": "Ball",
+            "majority_prediction": "Ball",
+            "mean_probability_prediction": "Ball",
+            "prediction_counts": {
+                "Normal": 0,
+                "Inner Race": 0,
+                "Ball": 72,
+                "Outer Race": 0
+            },
+            "prediction_percentages": {
+                "Normal": 0.0,
+                "Inner Race": 0.0,
+                "Ball": 100.0,
+                "Outer Race": 0.0
+            },
+            "mean_class_probabilities": {
+                "Normal": 0.010925925925925926,
+                "Inner Race": 0.041666666666666664,
+                "Ball": 0.8195833333333334,
+                "Outer Race": 0.12782407407407406
+            },
+            "window_accuracy": 1.0,
+            "recording_prediction_correct": true,
+            "mean_probability_prediction_correct": true
+        },
+        {
+            "file": "188.mat",
+            "signal_key": "X188_DE_time",
+            "sample_rate": 12000,
+            "rpm": 1724.0,
+            "signal_samples": 122136,
+            "windows_analyzed": 72,
+            "actual_class": "Ball",
+            "majority_prediction": "Ball",
+            "mean_probability_prediction": "Ball",
+            "prediction_counts": {
+                "Normal": 0,
+                "Inner Race": 0,
+                "Ball": 72,
+                "Outer Race": 0
+            },
+            "prediction_percentages": {
+                "Normal": 0.0,
+                "Inner Race": 0.0,
+                "Ball": 100.0,
+                "Outer Race": 0.0
+            },
+            "mean_class_probabilities": {
+                "Normal": 0.0042129629629629635,
+                "Inner Race": 0.053981481481481484,
+                "Ball": 0.8462962962962963,
+                "Outer Race": 0.09550925925925927
+            },
+            "window_accuracy": 1.0,
+            "recording_prediction_correct": true,
+            "mean_probability_prediction_correct": true
+        },
+        {
+            "file": "197.mat",
+            "signal_key": "X197_DE_time",
+            "sample_rate": 12000,
+            "rpm": 1796.0,
+            "signal_samples": 121846,
+            "windows_analyzed": 72,
+            "actual_class": "Outer Race",
+            "majority_prediction": "Outer Race",
+            "mean_probability_prediction": "Outer Race",
+            "prediction_counts": {
+                "Normal": 0,
+                "Inner Race": 0,
+                "Ball": 0,
+                "Outer Race": 72
+            },
+            "prediction_percentages": {
+                "Normal": 0.0,
+                "Inner Race": 0.0,
+                "Ball": 0.0,
+                "Outer Race": 100.0
+            },
+            "mean_class_probabilities": {
+                "Normal": 0.007222222222222223,
+                "Inner Race": 0.041805555555555554,
+                "Ball": 0.21305555555555555,
+                "Outer Race": 0.7379166666666666
+            },
+            "window_accuracy": 1.0,
+            "recording_prediction_correct": true,
+            "mean_probability_prediction_correct": true
+        },
+        {
+            "file": "198.mat",
+            "signal_key": "X198_DE_time",
+            "sample_rate": 12000,
+            "rpm": 1772.0,
+            "signal_samples": 122136,
+            "windows_analyzed": 72,
+            "actual_class": "Outer Race",
+            "majority_prediction": "Outer Race",
+            "mean_probability_prediction": "Outer Race",
+            "prediction_counts": {
+                "Normal": 0,
+                "Inner Race": 0,
+                "Ball": 0,
+                "Outer Race": 72
+            },
+            "prediction_percentages": {
+                "Normal": 0.0,
+                "Inner Race": 0.0,
+                "Ball": 0.0,
+                "Outer Race": 100.0
+            },
+            "mean_class_probabilities": {
+                "Normal": 0.005509259259259259,
+                "Inner Race": 0.06351851851851852,
+                "Ball": 0.23500000000000001,
+                "Outer Race": 0.6959722222222222
+            },
+            "window_accuracy": 1.0,
+            "recording_prediction_correct": true,
+            "mean_probability_prediction_correct": true
+        },
+        {
+            "file": "199.mat",
+            "signal_key": "X199_DE_time",
+            "sample_rate": 12000,
+            "rpm": 1749.0,
+            "signal_samples": 121846,
+            "windows_analyzed": 72,
+            "actual_class": "Outer Race",
+            "majority_prediction": "Outer Race",
+            "mean_probability_prediction": "Outer Race",
+            "prediction_counts": {
+                "Normal": 0,
+                "Inner Race": 0,
+                "Ball": 0,
+                "Outer Race": 72
+            },
+            "prediction_percentages": {
+                "Normal": 0.0,
+                "Inner Race": 0.0,
+                "Ball": 0.0,
+                "Outer Race": 100.0
+            },
+            "mean_class_probabilities": {
+                "Normal": 0.005231481481481481,
+                "Inner Race": 0.061481481481481484,
+                "Ball": 0.2574074074074074,
+                "Outer Race": 0.6758796296296297
+            },
+            "window_accuracy": 1.0,
+            "recording_prediction_correct": true,
+            "mean_probability_prediction_correct": true
+        },
+        {
+            "file": "209.mat",
+            "signal_key": "X209_DE_time",
+            "sample_rate": 12000,
+            "rpm": 1797.0,
+            "signal_samples": 122136,
+            "windows_analyzed": 72,
+            "actual_class": "Inner Race",
+            "majority_prediction": "Inner Race",
+            "mean_probability_prediction": "Inner Race",
+            "prediction_counts": {
+                "Normal": 0,
+                "Inner Race": 72,
+                "Ball": 0,
+                "Outer Race": 0
+            },
+            "prediction_percentages": {
+                "Normal": 0.0,
+                "Inner Race": 100.0,
+                "Ball": 0.0,
+                "Outer Race": 0.0
+            },
+            "mean_class_probabilities": {
+                "Normal": 0.0,
+                "Inner Race": 0.8123148148148148,
+                "Ball": 0.1138425925925926,
+                "Outer Race": 0.07384259259259258
+            },
+            "window_accuracy": 1.0,
+            "recording_prediction_correct": true,
+            "mean_probability_prediction_correct": true
+        },
+        {
+            "file": "210.mat",
+            "signal_key": "X210_DE_time",
+            "sample_rate": 12000,
+            "rpm": 1774.0,
+            "signal_samples": 121556,
+            "windows_analyzed": 72,
+            "actual_class": "Inner Race",
+            "majority_prediction": "Inner Race",
+            "mean_probability_prediction": "Inner Race",
+            "prediction_counts": {
+                "Normal": 0,
+                "Inner Race": 72,
+                "Ball": 0,
+                "Outer Race": 0
+            },
+            "prediction_percentages": {
+                "Normal": 0.0,
+                "Inner Race": 100.0,
+                "Ball": 0.0,
+                "Outer Race": 0.0
+            },
+            "mean_class_probabilities": {
+                "Normal": 0.0011111111111111111,
+                "Inner Race": 0.9058796296296295,
+                "Ball": 0.06064814814814815,
+                "Outer Race": 0.03236111111111111
+            },
+            "window_accuracy": 1.0,
+            "recording_prediction_correct": true,
+            "mean_probability_prediction_correct": true
+        },
+        {
+            "file": "211.mat",
+            "signal_key": "X211_DE_time",
+            "sample_rate": 12000,
+            "rpm": 1752.0,
+            "signal_samples": 121846,
+            "windows_analyzed": 72,
+            "actual_class": "Inner Race",
+            "majority_prediction": "Inner Race",
+            "mean_probability_prediction": "Inner Race",
+            "prediction_counts": {
+                "Normal": 0,
+                "Inner Race": 72,
+                "Ball": 0,
+                "Outer Race": 0
+            },
+            "prediction_percentages": {
+                "Normal": 0.0,
+                "Inner Race": 100.0,
+                "Ball": 0.0,
+                "Outer Race": 0.0
+            },
+            "mean_class_probabilities": {
+                "Normal": 9.25925925925926e-05,
+                "Inner Race": 0.9536574074074073,
+                "Ball": 0.022268518518518517,
+                "Outer Race": 0.02398148148148148
+            },
+            "window_accuracy": 1.0,
+            "recording_prediction_correct": true,
+            "mean_probability_prediction_correct": true
+        },
+        {
+            "file": "222.mat",
+            "signal_key": "X222_DE_time",
+            "sample_rate": 12000,
+            "rpm": 1796.0,
+            "signal_samples": 121991,
+            "windows_analyzed": 72,
+            "actual_class": "Ball",
+            "majority_prediction": "Ball",
+            "mean_probability_prediction": "Ball",
+            "prediction_counts": {
+                "Normal": 0,
+                "Inner Race": 0,
+                "Ball": 72,
+                "Outer Race": 0
+            },
+            "prediction_percentages": {
+                "Normal": 0.0,
+                "Inner Race": 0.0,
+                "Ball": 100.0,
+                "Outer Race": 0.0
+            },
+            "mean_class_probabilities": {
+                "Normal": 0.006666666666666666,
+                "Inner Race": 0.16078703703703703,
+                "Ball": 0.6717592592592593,
+                "Outer Race": 0.16078703703703706
+            },
+            "window_accuracy": 1.0,
+            "recording_prediction_correct": true,
+            "mean_probability_prediction_correct": true
+        },
+        {
+            "file": "223.mat",
+            "signal_key": "X223_DE_time",
+            "sample_rate": 12000,
+            "rpm": 1774.0,
+            "signal_samples": 121701,
+            "windows_analyzed": 72,
+            "actual_class": "Ball",
+            "majority_prediction": "Ball",
+            "mean_probability_prediction": "Ball",
+            "prediction_counts": {
+                "Normal": 0,
+                "Inner Race": 0,
+                "Ball": 72,
+                "Outer Race": 0
+            },
+            "prediction_percentages": {
+                "Normal": 0.0,
+                "Inner Race": 0.0,
+                "Ball": 100.0,
+                "Outer Race": 0.0
+            },
+            "mean_class_probabilities": {
+                "Normal": 0.008657407407407407,
+                "Inner Race": 0.04953703703703704,
+                "Ball": 0.8549537037037038,
+                "Outer Race": 0.08685185185185186
+            },
+            "window_accuracy": 1.0,
+            "recording_prediction_correct": true,
+            "mean_probability_prediction_correct": true
+        },
+        {
+            "file": "224.mat",
+            "signal_key": "X224_DE_time",
+            "sample_rate": 12000,
+            "rpm": 1754.0,
+            "signal_samples": 122136,
+            "windows_analyzed": 72,
+            "actual_class": "Ball",
+            "majority_prediction": "Ball",
+            "mean_probability_prediction": "Ball",
+            "prediction_counts": {
+                "Normal": 0,
+                "Inner Race": 0,
+                "Ball": 72,
+                "Outer Race": 0
+            },
+            "prediction_percentages": {
+                "Normal": 0.0,
+                "Inner Race": 0.0,
+                "Ball": 100.0,
+                "Outer Race": 0.0
+            },
+            "mean_class_probabilities": {
+                "Normal": 0.008842592592592593,
+                "Inner Race": 0.00662037037037037,
+                "Ball": 0.9101851851851852,
+                "Outer Race": 0.07435185185185185
+            },
+            "window_accuracy": 1.0,
+            "recording_prediction_correct": true,
+            "mean_probability_prediction_correct": true
+        },
+        {
+            "file": "234.mat",
+            "signal_key": "X234_DE_time",
+            "sample_rate": 12000,
+            "rpm": 1796.0,
+            "signal_samples": 122426,
+            "windows_analyzed": 73,
+            "actual_class": "Outer Race",
+            "majority_prediction": "Outer Race",
+            "mean_probability_prediction": "Outer Race",
+            "prediction_counts": {
+                "Normal": 0,
+                "Inner Race": 0,
+                "Ball": 0,
+                "Outer Race": 73
+            },
+            "prediction_percentages": {
+                "Normal": 0.0,
+                "Inner Race": 0.0,
+                "Ball": 0.0,
+                "Outer Race": 100.0
+            },
+            "mean_class_probabilities": {
+                "Normal": 0.0,
+                "Inner Race": 0.02808219178082192,
+                "Ball": 0.03707762557077626,
+                "Outer Race": 0.934840182648402
+            },
+            "window_accuracy": 1.0,
+            "recording_prediction_correct": true,
+            "mean_probability_prediction_correct": true
+        },
+        {
+            "file": "235.mat",
+            "signal_key": "X235_DE_time",
+            "sample_rate": 12000,
+            "rpm": 1771.0,
+            "signal_samples": 121991,
+            "windows_analyzed": 72,
+            "actual_class": "Outer Race",
+            "majority_prediction": "Outer Race",
+            "mean_probability_prediction": "Outer Race",
+            "prediction_counts": {
+                "Normal": 0,
+                "Inner Race": 0,
+                "Ball": 0,
+                "Outer Race": 72
+            },
+            "prediction_percentages": {
+                "Normal": 0.0,
+                "Inner Race": 0.0,
+                "Ball": 0.0,
+                "Outer Race": 100.0
+            },
+            "mean_class_probabilities": {
+                "Normal": 0.0001388888888888889,
+                "Inner Race": 0.022962962962962963,
+                "Ball": 0.056018518518518516,
+                "Outer Race": 0.9208796296296295
+            },
+            "window_accuracy": 1.0,
+            "recording_prediction_correct": true,
+            "mean_probability_prediction_correct": true
+        },
+        {
+            "file": "237.mat",
+            "signal_key": "X237_DE_time",
+            "sample_rate": 12000,
+            "rpm": 1721.0,
+            "signal_samples": 121991,
+            "windows_analyzed": 72,
+            "actual_class": "Outer Race",
+            "majority_prediction": "Outer Race",
+            "mean_probability_prediction": "Outer Race",
+            "prediction_counts": {
+                "Normal": 0,
+                "Inner Race": 0,
+                "Ball": 0,
+                "Outer Race": 72
+            },
+            "prediction_percentages": {
+                "Normal": 0.0,
+                "Inner Race": 0.0,
+                "Ball": 0.0,
+                "Outer Race": 100.0
+            },
+            "mean_class_probabilities": {
+                "Normal": 4.62962962962963e-05,
+                "Inner Race": 0.02259259259259259,
+                "Ball": 0.042222222222222223,
+                "Outer Race": 0.9351388888888889
+            },
+            "window_accuracy": 1.0,
+            "recording_prediction_correct": true,
+            "mean_probability_prediction_correct": true
+        },
+        {
+            "file": "246.mat",
+            "signal_key": "X246_DE_time",
+            "sample_rate": 12000,
+            "rpm": 1796.0,
+            "signal_samples": 121701,
+            "windows_analyzed": 72,
+            "actual_class": "Outer Race",
+            "majority_prediction": "Outer Race",
+            "mean_probability_prediction": "Outer Race",
+            "prediction_counts": {
+                "Normal": 0,
+                "Inner Race": 0,
+                "Ball": 0,
+                "Outer Race": 72
+            },
+            "prediction_percentages": {
+                "Normal": 0.0,
+                "Inner Race": 0.0,
+                "Ball": 0.0,
+                "Outer Race": 100.0
+            },
+            "mean_class_probabilities": {
+                "Normal": 0.010462962962962962,
+                "Inner Race": 0.049351851851851855,
+                "Ball": 0.2940277777777778,
+                "Outer Race": 0.6461574074074075
+            },
+            "window_accuracy": 1.0,
+            "recording_prediction_correct": true,
+            "mean_probability_prediction_correct": true
+        },
+        {
+            "file": "247.mat",
+            "signal_key": "X247_DE_time",
+            "sample_rate": 12000,
+            "rpm": 1771.0,
+            "signal_samples": 121991,
+            "windows_analyzed": 72,
+            "actual_class": "Outer Race",
+            "majority_prediction": "Outer Race",
+            "mean_probability_prediction": "Outer Race",
+            "prediction_counts": {
+                "Normal": 0,
+                "Inner Race": 0,
+                "Ball": 0,
+                "Outer Race": 72
+            },
+            "prediction_percentages": {
+                "Normal": 0.0,
+                "Inner Race": 0.0,
+                "Ball": 0.0,
+                "Outer Race": 100.0
+            },
+            "mean_class_probabilities": {
+                "Normal": 0.005,
+                "Inner Race": 0.049490740740740745,
+                "Ball": 0.25939814814814816,
+                "Outer Race": 0.6861111111111111
+            },
+            "window_accuracy": 1.0,
+            "recording_prediction_correct": true,
+            "mean_probability_prediction_correct": true
+        },
+        {
+            "file": "248.mat",
+            "signal_key": "X248_DE_time",
+            "sample_rate": 12000,
+            "rpm": 1747.0,
+            "signal_samples": 122281,
+            "windows_analyzed": 72,
+            "actual_class": "Outer Race",
+            "majority_prediction": "Outer Race",
+            "mean_probability_prediction": "Outer Race",
+            "prediction_counts": {
+                "Normal": 0,
+                "Inner Race": 0,
+                "Ball": 0,
+                "Outer Race": 72
+            },
+            "prediction_percentages": {
+                "Normal": 0.0,
+                "Inner Race": 0.0,
+                "Ball": 0.0,
+                "Outer Race": 100.0
+            },
+            "mean_class_probabilities": {
+                "Normal": 0.007361111111111112,
+                "Inner Race": 0.03652777777777778,
+                "Ball": 0.2826388888888889,
+                "Outer Race": 0.6734722222222221
+            },
+            "window_accuracy": 1.0,
+            "recording_prediction_correct": true,
+            "mean_probability_prediction_correct": true
+        },
+        {
+            "file": "249.mat",
+            "signal_key": "X249_DE_time",
+            "sample_rate": 12000,
+            "rpm": 1719.0,
+            "signal_samples": 122136,
+            "windows_analyzed": 72,
+            "actual_class": "Outer Race",
+            "majority_prediction": "Outer Race",
+            "mean_probability_prediction": "Outer Race",
+            "prediction_counts": {
+                "Normal": 0,
+                "Inner Race": 0,
+                "Ball": 1,
+                "Outer Race": 71
+            },
+            "prediction_percentages": {
+                "Normal": 0.0,
+                "Inner Race": 0.0,
+                "Ball": 1.3888888888888888,
+                "Outer Race": 98.61111111111111
+            },
+            "mean_class_probabilities": {
+                "Normal": 0.009074074074074075,
+                "Inner Race": 0.04587962962962963,
+                "Ball": 0.34717592592592594,
+                "Outer Race": 0.5978703703703704
+            },
+            "window_accuracy": 0.9861111111111112,
+            "recording_prediction_correct": true,
+            "mean_probability_prediction_correct": true
+        }
+    ],
+    "errors": []
+}

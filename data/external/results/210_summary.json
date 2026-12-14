@@ -10,22 +10,23 @@
     "mean_probability_prediction": "Inner Race",
     "prediction_counts": {
         "Normal": 0,
-        "Inner Race": 68,
+        "Inner Race": 72,
         "Ball": 0,
-        "Outer Race": 4
+        "Outer Race": 0
     },
     "prediction_percentages": {
         "Normal": 0.0,
-        "Inner Race": 94.44444444444444,
+        "Inner Race": 100.0,
         "Ball": 0.0,
-        "Outer Race": 5.555555555555555
+        "Outer Race": 0.0
     },
     "mean_class_probabilities": {
-        "Normal": 0.003657407407407407,
-        "Inner Race": 0.5253240740740741,
-        "Ball": 0.10314814814814814,
-        "Outer Race": 0.36787037037037035
+        "Normal": 0.0011111111111111111,
+        "Inner Race": 0.9058796296296295,
+        "Ball": 0.06064814814814815,
+        "Outer Race": 0.03236111111111111
     },
-    "window_accuracy": 0.9444444444444444,
-    "recording_prediction_correct": true
+    "window_accuracy": 1.0,
+    "recording_prediction_correct": true,
+    "mean_probability_prediction_correct": true
 }

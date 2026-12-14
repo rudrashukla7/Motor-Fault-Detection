@@ -1,0 +1,32 @@
+{
+    "file": "211.mat",
+    "signal_key": "X211_DE_time",
+    "sample_rate": 12000,
+    "rpm": 1752.0,
+    "signal_samples": 121846,
+    "windows_analyzed": 72,
+    "actual_class": "Inner Race",
+    "majority_prediction": "Inner Race",
+    "mean_probability_prediction": "Inner Race",
+    "prediction_counts": {
+        "Normal": 0,
+        "Inner Race": 72,
+        "Ball": 0,
+        "Outer Race": 0
+    },
+    "prediction_percentages": {
+        "Normal": 0.0,
+        "Inner Race": 100.0,
+        "Ball": 0.0,
+        "Outer Race": 0.0
+    },
+    "mean_class_probabilities": {
+        "Normal": 9.25925925925926e-05,
+        "Inner Race": 0.9536574074074073,
+        "Ball": 0.022268518518518517,
+        "Outer Race": 0.02398148148148148
+    },
+    "window_accuracy": 1.0,
+    "recording_prediction_correct": true,
+    "mean_probability_prediction_correct": true
+}

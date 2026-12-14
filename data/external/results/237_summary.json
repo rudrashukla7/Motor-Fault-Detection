@@ -1,0 +1,32 @@
+{
+    "file": "237.mat",
+    "signal_key": "X237_DE_time",
+    "sample_rate": 12000,
+    "rpm": 1721.0,
+    "signal_samples": 121991,
+    "windows_analyzed": 72,
+    "actual_class": "Outer Race",
+    "majority_prediction": "Outer Race",
+    "mean_probability_prediction": "Outer Race",
+    "prediction_counts": {
+        "Normal": 0,
+        "Inner Race": 0,
+        "Ball": 0,
+        "Outer Race": 72
+    },
+    "prediction_percentages": {
+        "Normal": 0.0,
+        "Inner Race": 0.0,
+        "Ball": 0.0,
+        "Outer Race": 100.0
+    },
+    "mean_class_probabilities": {
+        "Normal": 4.62962962962963e-05,
+        "Inner Race": 0.02259259259259259,
+        "Ball": 0.042222222222222223,
+        "Outer Race": 0.9351388888888889
+    },
+    "window_accuracy": 1.0,
+    "recording_prediction_correct": true,
+    "mean_probability_prediction_correct": true
+}
