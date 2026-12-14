@@ -21,10 +21,10 @@
         "Outer Race": 0.0
     },
     "mean_class_probabilities": {
-        "Normal": 0.07583333333333335,
-        "Inner Race": 0.43365740740740744,
-        "Ball": 0.2727777777777778,
-        "Outer Race": 0.21773148148148147
+        "Normal": 0.0011111111111111111,
+        "Inner Race": 0.9058796296296295,
+        "Ball": 0.06064814814814815,
+        "Outer Race": 0.03236111111111111
     },
     "window_accuracy": 1.0,
     "recording_prediction_correct": true,

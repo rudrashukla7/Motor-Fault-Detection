@@ -10,23 +10,23 @@
     "mean_probability_prediction": "Ball",
     "prediction_counts": {
         "Normal": 0,
-        "Inner Race": 30,
-        "Ball": 42,
+        "Inner Race": 0,
+        "Ball": 72,
         "Outer Race": 0
     },
     "prediction_percentages": {
         "Normal": 0.0,
-        "Inner Race": 41.66666666666667,
-        "Ball": 58.333333333333336,
+        "Inner Race": 0.0,
+        "Ball": 100.0,
         "Outer Race": 0.0
     },
     "mean_class_probabilities": {
-        "Normal": 0.1287962962962963,
-        "Inner Race": 0.3406018518518519,
-        "Ball": 0.43375,
-        "Outer Race": 0.09685185185185186
+        "Normal": 0.010601851851851852,
+        "Inner Race": 0.04037037037037036,
+        "Ball": 0.8131944444444446,
+        "Outer Race": 0.13583333333333336
     },
-    "window_accuracy": 0.5833333333333334,
+    "window_accuracy": 1.0,
     "recording_prediction_correct": true,
     "mean_probability_prediction_correct": true
 }

@@ -6,27 +6,27 @@
     "signal_samples": 122136,
     "windows_analyzed": 72,
     "actual_class": "Outer Race",
-    "majority_prediction": "Ball",
-    "mean_probability_prediction": "Ball",
+    "majority_prediction": "Outer Race",
+    "mean_probability_prediction": "Outer Race",
     "prediction_counts": {
         "Normal": 0,
         "Inner Race": 0,
-        "Ball": 72,
-        "Outer Race": 0
+        "Ball": 0,
+        "Outer Race": 72
     },
     "prediction_percentages": {
         "Normal": 0.0,
         "Inner Race": 0.0,
-        "Ball": 100.0,
-        "Outer Race": 0.0
+        "Ball": 0.0,
+        "Outer Race": 100.0
     },
     "mean_class_probabilities": {
-        "Normal": 0.022407407407407407,
-        "Inner Race": 0.19796296296296298,
-        "Ball": 0.7283333333333333,
-        "Outer Race": 0.0512962962962963
+        "Normal": 0.005509259259259259,
+        "Inner Race": 0.06351851851851852,
+        "Ball": 0.23500000000000001,
+        "Outer Race": 0.6959722222222222
     },
-    "window_accuracy": 0.0,
-    "recording_prediction_correct": false,
-    "mean_probability_prediction_correct": false
+    "window_accuracy": 1.0,
+    "recording_prediction_correct": true,
+    "mean_probability_prediction_correct": true
 }

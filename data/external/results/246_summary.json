@@ -1,0 +1,32 @@
+{
+    "file": "246.mat",
+    "signal_key": "X246_DE_time",
+    "sample_rate": 12000,
+    "rpm": 1796.0,
+    "signal_samples": 121701,
+    "windows_analyzed": 72,
+    "actual_class": "Outer Race",
+    "majority_prediction": "Outer Race",
+    "mean_probability_prediction": "Outer Race",
+    "prediction_counts": {
+        "Normal": 0,
+        "Inner Race": 0,
+        "Ball": 0,
+        "Outer Race": 72
+    },
+    "prediction_percentages": {
+        "Normal": 0.0,
+        "Inner Race": 0.0,
+        "Ball": 0.0,
+        "Outer Race": 100.0
+    },
+    "mean_class_probabilities": {
+        "Normal": 0.010462962962962962,
+        "Inner Race": 0.049351851851851855,
+        "Ball": 0.2940277777777778,
+        "Outer Race": 0.6461574074074075
+    },
+    "window_accuracy": 1.0,
+    "recording_prediction_correct": true,
+    "mean_probability_prediction_correct": true
+}

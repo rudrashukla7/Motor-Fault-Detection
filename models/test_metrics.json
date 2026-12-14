@@ -3,7 +3,7 @@
     "test_accuracy": 1.0,
     "test_balanced_accuracy": 1.0,
     "test_macro_f1": 1.0,
-    "training_windows": 1693,
+    "training_windows": 2125,
     "test_windows": 645,
     "number_of_features": 53,
     "classification_report": {

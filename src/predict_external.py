@@ -21,11 +21,15 @@ ROOT_DIR = Path(__file__).resolve().parents[1]
 MODEL_PATH = ROOT_DIR / "models" / "best_bearing_model.joblib"
 FEATURE_COLUMNS_PATH = ROOT_DIR / "models" / "feature_columns.json"
 
-EXTERNAL_DIR = ROOT_DIR / "data" / "external" / "cwru"
+EXTERNAL_DIR = ROOT_DIR / "data" / "external" 
 
 OUTPUT_DIR = ROOT_DIR / "data" / "external" / "results"
 
 ACTUAL_CLASSES = {
+    "147.mat": "Outer Race",
+    "146.mat": "Outer Race",
+    "145.mat": "Outer Race",
+    "144.mat": "Outer Race",
     "210.mat": "Inner Race",
     "171.mat": "Inner Race",
     "185.mat": "Ball",
@@ -33,13 +37,34 @@ ACTUAL_CLASSES = {
     "198.mat": "Outer Race",
     "234.mat": "Outer Race",
     "237.mat": "Outer Race",
-    "3004.mat": "Inner Race",
-    "3005.mat": "Ball",
+    "169.mat": "Inner Race",
+    "172.mat": "Inner Race",
+    "209.mat": "Inner Race",
+    "211.mat": "Inner Race",
+    "187.mat": "Ball",
+    "188.mat": "Ball",
+    "224.mat": "Ball",
+    "222.mat": "Ball",
+    "197.mat": "Outer Race",
+    "199.mat": "Outer Race",
+    "235.mat": "Outer Race",
+    "249.mat": "Outer Race",
+    "248.mat": "Outer Race",
+    "247.mat": "Outer Race",
+    "246.mat": "Outer Race",
+    "B_11_2": "Ball",
+    "B_12_1": "Ball",
+    "B_12_2": "Ball",
+    "B_13_1": "Ball",
+    "B_13_2": "Ball",
+
 }
 
 FALLBACK_RPM = {
-    "3004.mat": 1797,
+    "3004.mat": 1730,
     "3005.mat": 1797,
+    "3006.mat": 1730,
+    "3007.mat": 1797,
 }
 
 # ============================================================
@@ -619,7 +644,7 @@ def predict_all_recordings(
     # Find all MATLAB recordings directly inside the directory
     mat_files = sorted(
         [
-            path for path in external_dir.iterdir()
+            path for path in external_dir.rglob("*.mat")
             if path.is_file()
             and path.suffix.lower() == ".mat"
         ],
